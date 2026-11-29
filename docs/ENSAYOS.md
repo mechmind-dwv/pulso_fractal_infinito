@@ -1,4 +1,4 @@
-# Registro de ensayos (v0.10)
+# Registro de ensayos (v0.11)
 
 Cada ensayo: pregunta, resultado frente a teoría, control, veredicto. Lo no verificado está marcado. El registro más detallado (con los números de cada ejecución) está en el cuaderno de ensayos; aquí van los resultados que sostiene el repositorio.
 
@@ -30,6 +30,7 @@ Cada ensayo: pregunta, resultado frente a teoría, control, veredicto. Lo no ver
 | E24 | Matroide de dependencia racional de los ceros | Nulo y esperado |
 | E25 | Grafo cuántico con longitudes ln p | Nulo y esperado (GUE por simetría) |
 | E26 | P(s) de los ceros a t bajo frente a GUE y CUE finito | Parcial |
+| E27 | Parte I de Alpöge–Claude: reproducción numérica | Sólido (fórmulas); no comprueba (M) |
 
 ## Resultados clave
 
@@ -104,6 +105,8 @@ Cada ensayo: pregunta, resultado frente a teoría, control, veredicto. Lo no ver
   var 0.168–0.172); la continuación a N_eff = 2 no normaliza. Hasta t ≈ 1.1·10⁶, el exceso de ⟨r⟩ sobre GUE es
   compatible con 1/ln²(t/2π) (⟨r⟩∞ = 0.5998); la asíntota de var(s) no queda determinada con ese rango. El fichero
   `ceros_1millon.txt` contiene 2 001 052 ceros (idéntico a `ceros_2M.txt.gz` descomprimido). A t ≈ 10¹²–10²² (una ventana de 10⁴ ceros por altura, `var_alto.py`) var(s) = 0.1767, 0.1795, 0.1758 (± 0.003 cada una; media ponderada 0.1772 ± 0.0016, GUE a −1.7σ) y ⟨r⟩ = 0.6000, 0.5972, 0.6019: compatible con GUE y con 1/ln² para ⟨r⟩; descarta la asíntota 0.1715 (ajuste 1/ln³, p = 0.003) pero no distingue las demás. Acotado, no cerrado.
+
+- **E27** (`alpoge_claude/`): reproducidos los números de la Parte I de la guía de Rubinstein–Claude–Codex–Gemini (v2, 22 nov 2026): G(10⁴…2·10⁶), exponentes de p en A_n, T_n y r_k (30 valores racionales de denominador 4^k), ejemplo de I.5 (M = 84463.394; excesos 237.64, −300.26, −176.73, 229.13; R = −2.163). Frente a E07, G se reconstruye con K ceros con RMS 1.3·10⁻⁷ (ψ: 0.022 con 10⁵). No comprueba (M); la cota de G hasta 2·10⁶ es circular.
 
 ## Retractaciones y errores corregidos
 

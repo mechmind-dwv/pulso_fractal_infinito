@@ -4,7 +4,7 @@
 
 ### Una lectura geométrica y espectral de la Hipótesis de Riemann
 
-**PFI-01** · Programa de investigación computacional · **v0.10**
+**PFI-01** · Programa de investigación computacional · **v0.11**
 
 *Benjamín Cabeza Durán*
 
@@ -122,6 +122,12 @@ Referencias: GUE 0.5996, GOE 0.5307. La clase la fija la simetría de la matriz 
 | 2 001 052 ceros, t ≈ 5.9×10⁵ | 277 (13.9 por 10⁵ espaciados) | 201 | n/d |
 
 La P(s) de los ceros es más estrecha que GUE a t bajo: faltan espaciados pequeños (−11σ en s ≈ 0.25) y grandes, y sobran los de s ≈ 0.75–1.15. Un CUE finito explica solo una parte; la continuación a N_eff ≈ 2 no normaliza (masa 1.59), de acuerdo con que la fórmula de Bogomolny et al. no se aplica a N_eff ≈ 2–3. Por bloques hasta t ≈ 1.1×10⁶, el exceso de ⟨r⟩ sobre GUE es compatible con 1/ln²(t/2π) (⟨r⟩∞ = 0.5998; GUE 0.5996). La asíntota de var(s) no queda determinada con ese rango. Una ventana por altura. A t ≈ 10¹²–10²² (una ventana de 10⁴ ceros por altura, `var_alto.py`) var(s) = 0.1767, 0.1795, 0.1758 (± 0.003 cada una; media ponderada 0.1772 ± 0.0016, GUE a −1.7σ) y ⟨r⟩ = 0.6000, 0.5972, 0.6019: compatible con GUE y con 1/ln² para ⟨r⟩; descarta la asíntota 0.1715 (ajuste 1/ln³, p = 0.003) pero no distingue las demás. Acotado, no cerrado. Parcial y sin cerrar: falta la predicción completa de P(s) a este orden.
+
+---
+
+### E27. La Parte I de Alpöge–Claude: reproducción numérica
+
+Carpeta `alpoge_claude/`. Se reproducen las fórmulas y ejemplos de la Parte I de la guía de la prueba de Alpöge y Claude (Rubinstein con Claude, Codex y Gemini; v2, 22 nov 2026): G(x) con primos (1.749, 3.671, 11.040, −12.268), los exponentes de p en A_n de la lemniscata, los T_n y los r_k racionales de ℤ[i] (30 valores, error ≤ 10⁻¹²¹; el exponente de 3 en r₃₀ es 14 frente a 45, como avisa el texto) y el ejemplo de la tabla de I.5 (M = 84463.394, excesos 237.64, −300.26, −176.73, 229.13). Frente a E07, la reconstrucción de G con K ceros converge mucho más rápido que la de ψ (RMS 1.3·10⁻⁷ frente a 0.022 con 10⁵ ceros) y el control de γ al azar separa ~2000× frente a ~17×. **No se comprueba (M)**, que el documento reduce a 13 hipótesis no probadas y toma de la prueba en Lean; la cota de G hasta 2·10⁶ se sigue de que los ceros conocidos están en la recta (circular).
 
 ---
 
@@ -248,6 +254,8 @@ python3 connes_mp.py 13 40 120                # E23 (mpmath, ~1 min)
 python3 connes_mp.py 30 60 150                # E23 con X = 30 (~3 min en movil)
 python3 matroide_li.py 60 8 80 100000         # E24
 python3 grafo_controles.py 6 60 40            # E25 (~1-3 min)
+cd ../alpoge_claude && python3 lemniscata.py && python3 i41_theta.py && python3 g_vs_psi.py && python3 i5_tabla.py   # E27 (i5_tabla ~4 min)
+cd ../analisis_avanzado
 python3 psi_desde_ceros.py ceros_100k.txt         # E07
 python3 weil_positividad.py ceros_100k.txt 3 6    # E12
 python3 jacobi_inverso.py 80 ceros_100k.txt       # E10
@@ -294,6 +302,8 @@ Citadas de memoria salvo las que llevan enlace; conviene verificar los datos bib
 ---
 
 ## Historial de versiones
+
+**v0.11** — E27: reproducción numérica de la Parte I de la guía de la prueba de Alpöge–Claude (`alpoge_claude/`): fórmulas, ejemplos y contraste con E05/E07; no se comprueba (M).
 
 **v0.10** — E26: P(s) de los ceros a t bajo (más estrecha que GUE; un CUE finito la explica en parte; ⟨r⟩ compatible con 1/ln²); `ceros_1millon.txt` documentado; `docs/ENSAYOS.md` reescrito (E01–E26).
 
