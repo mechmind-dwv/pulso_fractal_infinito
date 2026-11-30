@@ -4,7 +4,7 @@
 
 ### Una lectura geométrica y espectral de la Hipótesis de Riemann
 
-**PFI-01** · Programa de investigación computacional · **v0.11**
+**PFI-01** · Programa de investigación computacional · **v0.12**
 
 *Benjamín Cabeza Durán*
 
@@ -128,6 +128,12 @@ La P(s) de los ceros es más estrecha que GUE a t bajo: faltan espaciados peque�
 ### E27. La Parte I de Alpöge–Claude: reproducción numérica
 
 Carpeta `alpoge_claude/`. Se reproducen las fórmulas y ejemplos de la Parte I de la guía de la prueba de Alpöge y Claude (Rubinstein con Claude, Codex y Gemini; v2, 22 nov 2026): G(x) con primos (1.749, 3.671, 11.040, −12.268), los exponentes de p en A_n de la lemniscata, los T_n y los r_k racionales de ℤ[i] (30 valores, error ≤ 10⁻¹²¹; el exponente de 3 en r₃₀ es 14 frente a 45, como avisa el texto) y el ejemplo de la tabla de I.5 (M = 84463.394, excesos 237.64, −300.26, −176.73, 229.13). Frente a E07, la reconstrucción de G con K ceros converge mucho más rápido que la de ψ (RMS 1.3·10⁻⁷ frente a 0.022 con 10⁵ ceros) y el control de γ al azar separa ~2000× frente a ~17×. **No se comprueba (M)**, que el documento reduce a 13 hipótesis no probadas y toma de la prueba en Lean; la cota de G hasta 2·10⁶ se sigue de que los ceros conocidos están en la recta (circular).
+
+---
+
+### E28. Ley de resolución: cuántos ceros reproducen los primos ≤ X
+
+Carpeta `ley_resolucion/`. Con el código de E23 en precisión múltiple y X = 5…23 (N = 70–130, hasta 230 dígitos): el menor autovalor de la forma de Weil y el error del primer cero caen como 10^(−5.25 X): −log₁₀ err₁ = 5.245 X − 13.46 y −log₁₀ λ_min = 5.264 X − 9.89 (X ≥ 8, rms 0.09 dex; ~12.1 nats por unidad de X); el error de cada cero crece como e^(~γ) con la altura (0.40–0.43 dex por unidad de γ), de modo que la altura reconstruida (ceros consecutivos a < 10⁻⁶) es lineal en X: T\* ≈ 11.5 X − 23 (T\*/X ≈ 10.4 en X = 19 y 23; 102 ceros con X = 23). Ajustada solo con X = 9–17, la ley predijo −log₁₀ err₁ = 86.22 y 107.24 en X = 19 y 23 y se midió 86.31 y 107.13. Control con los pesos ln p en n+1: el menor autovalor es −0.78 (forma no positiva) y no se reproduce ningún cero. Predicción pendiente: X = 100 necesita > 520 dígitos. Es una ley empírica con X ≤ 23, sin derivación teórica; no sé si está publicada.
 
 ---
 
@@ -255,6 +261,7 @@ python3 connes_mp.py 30 60 150                # E23 con X = 30 (~3 min en movil)
 python3 matroide_li.py 60 8 80 100000         # E24
 python3 grafo_controles.py 6 60 40            # E25 (~1-3 min)
 cd ../alpoge_claude && python3 lemniscata.py && python3 i41_theta.py && python3 g_vs_psi.py && python3 i5_tabla.py   # E27 (i5_tabla ~4 min)
+cd ../ley_resolucion && python3 resolucion.py 9 80 100 120 x9.json && python3 analisis.py .   # E28 (~1.5 min; las ejecuciones completas, en su README)
 cd ../analisis_avanzado
 python3 psi_desde_ceros.py ceros_100k.txt         # E07
 python3 weil_positividad.py ceros_100k.txt 3 6    # E12
@@ -302,6 +309,8 @@ Citadas de memoria salvo las que llevan enlace; conviene verificar los datos bib
 ---
 
 ## Historial de versiones
+
+**v0.12** — E28: ley de resolución de la forma de Weil con primos ≤ X (X = 5…23): error de los ceros ~ 10^(−5.25 X + γ·0.42), altura reconstruida ≈ 10 X, predicción fuera de muestra y control (`ley_resolucion/`).
 
 **v0.11** — E27: reproducción numérica de la Parte I de la guía de la prueba de Alpöge–Claude (`alpoge_claude/`): fórmulas, ejemplos y contraste con E05/E07; no se comprueba (M).
 

@@ -1,4 +1,4 @@
-# Registro de ensayos (v0.11)
+# Registro de ensayos (v0.12)
 
 Cada ensayo: pregunta, resultado frente a teoría, control, veredicto. Lo no verificado está marcado. El registro más detallado (con los números de cada ejecución) está en el cuaderno de ensayos; aquí van los resultados que sostiene el repositorio.
 
@@ -31,6 +31,7 @@ Cada ensayo: pregunta, resultado frente a teoría, control, veredicto. Lo no ver
 | E25 | Grafo cuántico con longitudes ln p | Nulo y esperado (GUE por simetría) |
 | E26 | P(s) de los ceros a t bajo frente a GUE y CUE finito | Parcial |
 | E27 | Parte I de Alpöge–Claude: reproducción numérica | Sólido (fórmulas); no comprueba (M) |
+| E28 | Ley de resolución de la forma de Weil con primos ≤ X | Parcial (empírico, X ≤ 23) |
 
 ## Resultados clave
 
@@ -107,6 +108,8 @@ Cada ensayo: pregunta, resultado frente a teoría, control, veredicto. Lo no ver
   `ceros_1millon.txt` contiene 2 001 052 ceros (idéntico a `ceros_2M.txt.gz` descomprimido). A t ≈ 10¹²–10²² (una ventana de 10⁴ ceros por altura, `var_alto.py`) var(s) = 0.1767, 0.1795, 0.1758 (± 0.003 cada una; media ponderada 0.1772 ± 0.0016, GUE a −1.7σ) y ⟨r⟩ = 0.6000, 0.5972, 0.6019: compatible con GUE y con 1/ln² para ⟨r⟩; descarta la asíntota 0.1715 (ajuste 1/ln³, p = 0.003) pero no distingue las demás. Acotado, no cerrado.
 
 - **E27** (`alpoge_claude/`): reproducidos los números de la Parte I de la guía de Rubinstein–Claude–Codex–Gemini (v2, 22 nov 2026): G(10⁴…2·10⁶), exponentes de p en A_n, T_n y r_k (30 valores racionales de denominador 4^k), ejemplo de I.5 (M = 84463.394; excesos 237.64, −300.26, −176.73, 229.13; R = −2.163). Frente a E07, G se reconstruye con K ceros con RMS 1.3·10⁻⁷ (ψ: 0.022 con 10⁵). No comprueba (M); la cota de G hasta 2·10⁶ es circular.
+
+- **E28** (`ley_resolucion/`): con X = 5…23, −log₁₀ λ_min = 5.264 X − 9.89 y −log₁₀ err₁ = 5.245 X − 13.46 (rms 0.09 dex); error ∝ e^(~γ); T* ≈ 11.5 X − 23. Predicción fuera de muestra a X = 19 y 23 con error de 0.1 dex; control (pesos en n+1): λ_min = −0.78 y 0 ceros. Empírico, sin teoría; X = 100 pendiente (> 520 dígitos).
 
 ## Retractaciones y errores corregidos
 
