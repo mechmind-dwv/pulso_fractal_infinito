@@ -23,14 +23,34 @@
 
 1. **El error del primer cero y el menor autovalor caen exponencialmente en X.** −log₁₀ err₁ = 5.245 X − 13.46 y −log₁₀ λ_min = 5.264 X − 9.89, ajustados con X = 8…23 (rms 0.09 dex sobre un rango de 80 dex): unos **5.25 órdenes de magnitud, 12.1 nats, por cada unidad de X**. Además err₁ ≈ 10^3.9 · λ_min (la diferencia pasa de 3.4 a 3.96 dex al crecer X).
 2. **El error crece exponencialmente con la altura del cero**: 0.40–0.43 dex por unidad de γ (≈ e^{0.9–1.0 γ}); es un ajuste aproximado, con curvatura al saturar cerca de 10⁻³.
-3. **La altura resuelta es lineal en X**: T\* ≈ 11.5 X − 23 (X ≥ 11); T\*/X sube de 6.6 a 10.4 y se queda en 10.4 en X = 19 y 23 (dos puntos: no afirmo que sea el límite).
+3. **La altura resuelta es lineal en X**: T\* ≈ 11.5 X − 23 (X ≥ 11); T\*/X sube de 6.6 a 10.4 y se queda en 10.4 en X = 19 y 23 (dos puntos: no afirmo que sea el límite). **Retirado: con N = 190 sigue creciendo (ver la actualización).**
 4. **Ceros por potencia de primo**: 1.25 (X=5), 3.0 (X=9), 4.7 (X=13), 7.9 (X=23). Cada potencia de primo «compra» más ceros cuanto mayor es X.
 
-**Predicción fuera de muestra** (escrita antes de ejecutar X = 19 y 23, ajustando solo con X = 9, 11, 13, 16, 17): −log₁₀ err₁ = 86.22 y 107.24; medido 86.31 y 107.13 (error de 0.09 y 0.11 dex). Predicción pendiente: λ_min(100) ≈ 10⁻⁵¹⁶, es decir, X = 100 necesita bastante más de 520 dígitos (compatible con la observación previa de que con 300 no basta).
+**Predicción fuera de muestra** (escrita antes de ejecutar X = 19 y 23, ajustando solo con X = 9, 11, 13, 16, 17): −log₁₀ err₁ = 86.22 y 107.24; medido 86.31 y 107.13 (error de 0.09 y 0.11 dex). Predicción pendiente: λ_min(100) ≈ 10⁻⁵¹⁶, es decir, X = 100 necesita bastante más de 520 dígitos (compatible con la observación previa de que con 300 no basta). Esta predicción hereda el sesgo de N descrito en la actualización.
 
 **Control.** Con los mismos pesos ln p desplazados a n+1 (no son potencias de primo), X = 13: el menor autovalor es **−0.78** (la forma deja de ser positiva), se reproducen 0 ceros y salen 17 raíces espurias. La positividad con autovalor exponencialmente pequeño es propia de las potencias de primo auténticas.
 
 **Sensibilidad a N** (truncamiento de la base). X = 13: err₁ = 2.60·10⁻⁵⁵ (N=100), 2.29·10⁻⁵⁵ (N=130); Connes–Consani–Moscovici dan 2.44·10⁻⁵⁵ (N=120). X = 9: 2.2, 1.7 y 1.6·10⁻³⁴ con N = 50, 80, 120 (CCM: 1.58·10⁻³⁴). El ruido de N es de ~0.05–0.1 dex, del orden del rms del ajuste.
+
+## Actualización (2 dic 2026): el truncamiento N limita los puntos de X grande
+
+Dos ejecuciones nuevas con N = 190 (`x23_190.*`, `x29.*`, `contraste.py`):
+
+| X | N | dps | λ_min | log₁₀ err₁ | ceros consecutivos < 10⁻⁶ | T\* | T\*/X |
+|---|---|---|---|---|---|---|---|
+| 23 | 130 | 230 | 8.159·10⁻¹¹² | −107.13 | 102 | 239.6 | 10.42 |
+| 23 | 190 | 230 | 1.463·10⁻¹¹² | −107.88 | 105 | 244.1 | 10.61 |
+| 29 | 190 | 300 | 1.501·10⁻¹⁴⁴ | −139.84 | 149 | 317.7 | 10.96 |
+
+1. **La predicción de X = 29 falló.** Con la ley de la tabla (N ≤ 130) y antes de ejecutar: −log₁₀ err₁ = 138.64, −log₁₀ λ_min = 142.77, T\* ≈ 310. Medido: 139.84, 143.82, 317.7. Desviación de 1.19 y 1.06 dex, frente al umbral de 0.3 dex fijado de antemano.
+2. **Gran parte de la desviación es truncamiento por N.** En X = 23, subir N de 130 a 190 mejora 0.75 dex tanto err₁ como λ_min. Reajustando X = 9…23 con el punto de X = 23 corregido, la pendiente es 5.29–5.31 dex por unidad de X y la predicción de X = 29 pasa a 139.38 y 143.46: la desviación baja a 0.46 y 0.36 dex. No sé si el resto viene de que X = 29 también esté truncado por N.
+3. **Se mantiene, independiente de N:** err₁/λ_min ≈ 9.1·10³ (X = 23, N = 130), 9.0·10³ (X = 23, N = 190) y 9.7·10³ (X = 29), es decir, 10^3.96–10^3.98.
+4. **Retirado:** el «plateau» T\*/X ≈ 10.4. Con N = 190 sale 10.61 (X = 23) y 10.96 (X = 29), y sigue creciendo.
+5. **Hipótesis (no demostrada):** en la tabla original N/X bajó de 14 (X = 5) a 5.65 (X = 23); si el truncamiento crece al disminuir N/X, los puntos de X grande estaban más recortados y la pendiente aparente 5.245 estaba subestimada. En X = 13 el efecto de N era de 0.055 dex (N = 100 frente a N = 130); en X = 23, de 0.75 dex.
+
+**Consecuencia.** Los coeficientes de la tabla (5.245 y 5.264) describen una serie truncada por N, no una ley convergida. Una pendiente corregida orientativa es ≈ 5.3 dex por unidad de X (12.2 nats), con solo X = 23 corregido y X = 29 con N = 190. Hasta que cada X tenga N convergido no hay ley cerrada. Pendiente: una tercera N en X = 23 (N = 250, en curso) para ver si el incremento se reduce.
+
+Notas: el X = 29 repetido reproduce los mismos autovalores (determinista). Las raíces espurias de estas ejecuciones, 344.67 (X = 29) y 269.977 (X = 23), están pegadas al borde de la búsqueda (tmax = 345 y 270). La columna `dex_por_gamma` de las dos filas nuevas de `resultados.csv` es la diferencia entre el primer cero y el último de la serie consecutiva (aprox.), no un ajuste.
 
 ## Qué significa y qué no
 
@@ -49,8 +69,8 @@ python3 resolucion.py 7  60  80  70  c7.json control    # control: pesos en n+1
 python3 analisis.py .                                   # tabla y ajustes sobre los x*.json
 ```
 
-Los 10 puntos de la tabla: X = 5 (N=70, dps 80, tmax 80), 7 (80, 100, 80), 8 (80, 100, 110), 9 (80, 100, 120), 11 (90, 130, 140), 13 (100, 140, 170), 16 (110, 170, 200), 17 (110, 180, 210), 19 (120, 190, 230), 23 (130, 230, 270); X = 23 tarda ~25 min en PC. Requisitos: `numpy`, `mpmath`.
+Los 10 puntos de la tabla: X = 5 (N=70, dps 80, tmax 80), 7 (80, 100, 80), 8 (80, 100, 110), 9 (80, 100, 120), 11 (90, 130, 140), 13 (100, 140, 170), 16 (110, 170, 200), 17 (110, 180, 210), 19 (120, 190, 230), 23 (130, 230, 270); X = 23 tarda ~25 min en PC. Requisitos: `numpy`, `mpmath`. Ejecuciones nuevas: `python3 resolucion.py 23 190 230 270 x23_190.json` (~55 min en móvil) y `python3 resolucion.py 29 190 300 345 x29.json` (~70 min en móvil); `python3 contraste.py x29.json` compara con la ley ajustada con N ≤ 130. `analisis.py` ignora los `x*_*.json` (variantes de N), de modo que `x23_190.json` no entra en sus ajustes; `x29.json` (N = 190) sí entra, mezclado con los de N ≤ 130.
 
 ## Pendiente
 
-Derivar o refutar la ley (¿tiene una cota analítica tipo prolate?); N → ∞ para separar el truncamiento; X = 29–31 y X = 100 (> 520 dígitos); si la pendiente de 0.42 dex/γ y T\*/X ≈ 10.4 son asintóticos; si el mismo ajuste vale con otros conjuntos de «primos» (por ejemplo, primos de un cuerpo de funciones).
+Derivar o refutar la ley (¿tiene una cota analítica tipo prolate?); N → ∞ para separar el truncamiento (tercera N en X = 23 en curso); X = 31 y X = 100 (> 520 dígitos; coste estimado de ~1 día en PC, sin medir); si la pendiente de 0.42 dex/γ y T\*/X ≈ 10.4 son asintóticos; si el mismo ajuste vale con otros conjuntos de «primos» (por ejemplo, primos de un cuerpo de funciones).

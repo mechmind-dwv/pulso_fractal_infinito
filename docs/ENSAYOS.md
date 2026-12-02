@@ -1,4 +1,4 @@
-# Registro de ensayos (v0.12)
+# Registro de ensayos (v0.13)
 
 Cada ensayo: pregunta, resultado frente a teoría, control, veredicto. Lo no verificado está marcado. El registro más detallado (con los números de cada ejecución) está en el cuaderno de ensayos; aquí van los resultados que sostiene el repositorio.
 
@@ -31,7 +31,7 @@ Cada ensayo: pregunta, resultado frente a teoría, control, veredicto. Lo no ver
 | E25 | Grafo cuántico con longitudes ln p | Nulo y esperado (GUE por simetría) |
 | E26 | P(s) de los ceros a t bajo frente a GUE y CUE finito | Parcial |
 | E27 | Parte I de Alpöge–Claude: reproducción numérica | Sólido (fórmulas); no comprueba (M) |
-| E28 | Ley de resolución de la forma de Weil con primos ≤ X | Parcial (empírico, X ≤ 23) |
+| E28 | Ley de resolución de la forma de Weil con primos ≤ X | Parcial (empírico, X ≤ 29; limitado por N) |
 
 ## Resultados clave
 
@@ -110,6 +110,7 @@ Cada ensayo: pregunta, resultado frente a teoría, control, veredicto. Lo no ver
 - **E27** (`alpoge_claude/`): reproducidos los números de la Parte I de la guía de Rubinstein–Claude–Codex–Gemini (v2, 22 nov 2026): G(10⁴…2·10⁶), exponentes de p en A_n, T_n y r_k (30 valores racionales de denominador 4^k), ejemplo de I.5 (M = 84463.394; excesos 237.64, −300.26, −176.73, 229.13; R = −2.163). Frente a E07, G se reconstruye con K ceros con RMS 1.3·10⁻⁷ (ψ: 0.022 con 10⁵). No comprueba (M); la cota de G hasta 2·10⁶ es circular.
 
 - **E28** (`ley_resolucion/`): con X = 5…23, −log₁₀ λ_min = 5.264 X − 9.89 y −log₁₀ err₁ = 5.245 X − 13.46 (rms 0.09 dex); error ∝ e^(~γ); T* ≈ 11.5 X − 23. Predicción fuera de muestra a X = 19 y 23 con error de 0.1 dex; control (pesos en n+1): λ_min = −0.78 y 0 ceros. Empírico, sin teoría; X = 100 pendiente (> 520 dígitos).
+- **E28, actualización (2 dic):** con X = 29 y N = 190 la predicción falló por 1.2 dex (umbral 0.3). En X = 23, N = 130 → 190 mejora 0.75 dex: la serie con N ≤ 130 estaba truncada por N. Retirado el plateau T\*/X ≈ 10.4 (10.6 y 11.0 con N = 190). Se mantiene err₁/λ_min ≈ 10^3.96–10^3.98 (independiente de N). Pendiente: tercera N (X = 23, N = 250).
 
 ## Retractaciones y errores corregidos
 
