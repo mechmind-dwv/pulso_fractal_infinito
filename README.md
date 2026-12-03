@@ -4,7 +4,7 @@
 
 ### Una lectura geométrica y espectral de la Hipótesis de Riemann
 
-**PFI-01** · Programa de investigación computacional · **v0.13**
+**PFI-01** · Programa de investigación computacional · **v0.14**
 
 *Benjamín Cabeza Durán*
 
@@ -133,7 +133,7 @@ Carpeta `alpoge_claude/`. Se reproducen las fórmulas y ejemplos de la Parte I d
 
 ### E28. Ley de resolución: cuántos ceros reproducen los primos ≤ X
 
-Carpeta `ley_resolucion/`. Con el código de E23 en precisión múltiple y X = 5…23 (N = 70–130, hasta 230 dígitos): el menor autovalor de la forma de Weil y el error del primer cero caen como 10^(−5.25 X): −log₁₀ err₁ = 5.245 X − 13.46 y −log₁₀ λ_min = 5.264 X − 9.89 (X ≥ 8, rms 0.09 dex; ~12.1 nats por unidad de X); el error de cada cero crece como e^(~γ) con la altura (0.40–0.43 dex por unidad de γ), de modo que la altura reconstruida (ceros consecutivos a < 10⁻⁶) es lineal en X: T\* ≈ 11.5 X − 23 (T\*/X ≈ 10.4 en X = 19 y 23; 102 ceros con X = 23). Ajustada solo con X = 9–17, la ley predijo −log₁₀ err₁ = 86.22 y 107.24 en X = 19 y 23 y se midió 86.31 y 107.13. Control con los pesos ln p en n+1: el menor autovalor es −0.78 (forma no positiva) y no se reproduce ningún cero. Predicción pendiente: X = 100 necesita > 520 dígitos. Actualización (2 dic): con X = 29 (N = 190) la predicción falló por 1.2 dex; subir N de 130 a 190 en X = 23 mejora 0.75 dex, así que la serie con N ≤ 130 estaba truncada por N (pendiente corregida orientativa ≈ 5.3 dex por unidad de X) y el «plateau» T\*/X ≈ 10.4 queda retirado (10.6 y 11.0 con N = 190). Se mantiene err₁/λ_min ≈ 10^3.96–10^3.98, independiente de N. Es una ley empírica con X ≤ 29, sin derivación teórica y con N aún sin converger; no sé si está publicada.
+Carpeta `ley_resolucion/`. Con el código de E23 en precisión múltiple y X = 5…23 (N = 70–130, hasta 230 dígitos): el menor autovalor de la forma de Weil y el error del primer cero caen como 10^(−5.25 X): −log₁₀ err₁ = 5.245 X − 13.46 y −log₁₀ λ_min = 5.264 X − 9.89 (X ≥ 8, rms 0.09 dex; ~12.1 nats por unidad de X); el error de cada cero crece como e^(~γ) con la altura (0.40–0.43 dex por unidad de γ), de modo que la altura reconstruida (ceros consecutivos a < 10⁻⁶) es lineal en X: T\* ≈ 11.5 X − 23 (T\*/X ≈ 10.4 en X = 19 y 23; 102 ceros con X = 23). Ajustada solo con X = 9–17, la ley predijo −log₁₀ err₁ = 86.22 y 107.24 en X = 19 y 23 y se midió 86.31 y 107.13. Control con los pesos ln p en n+1: el menor autovalor es −0.78 (forma no positiva) y no se reproduce ningún cero. Predicción pendiente: X = 100 necesita > 520 dígitos. Actualización (2 dic): con X = 29 (N = 190) la predicción falló por 1.2 dex; subir N de 130 a 190 en X = 23 mejora 0.75 dex, así que la serie con N ≤ 130 estaba truncada por N (pendiente corregida orientativa ≈ 5.3 dex por unidad de X) y el «plateau» T\*/X ≈ 10.4 queda retirado (10.6 y 11.0 con N = 190). Se mantiene err₁/λ_min ≈ 10^3.96–10^3.98, independiente de N. Ley corregida (3 dic): con N/X ≥ 9 (X = 13–25), −log₁₀ err₁ = 5.334 X − 14.76 (rms 0.067 dex) y −log₁₀ λ_min = 5.343 X − 11.02; las predicciones escritas antes de X = 17 y X = 25 acertaron a 0.03 y 0.05 dex; la serie antigua (5.245) estaba truncada por N; T\*/X sigue creciendo (9.8 en X = 13, 10.9 en X = 25). Es una ley empírica en X = 13–25, sin derivación teórica; X = 29 con N ≳ 9·X sin resolver; no sé si está publicada.
 
 ---
 
@@ -309,6 +309,8 @@ Citadas de memoria salvo las que llevan enlace; conviene verificar los datos bib
 ---
 
 ## Historial de versiones
+
+**v0.14** — E28, ley corregida con N/X ≥ 9: −log₁₀ err₁ = 5.334 X − 14.76 (X = 13–25, rms 0.067 dex); contrastes superados en X = 17 y 25 (`ley_resolucion/`).
 
 **v0.13** — E28 revisado: X = 29 (N = 190) falla la predicción por 1.2 dex; el truncamiento por N explica 0.75 dex (X = 23, N = 130 → 190); se retira el plateau T\*/X ≈ 10.4 (`ley_resolucion/`).
 

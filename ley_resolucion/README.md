@@ -21,7 +21,7 @@
 
 **Ley empírica.**
 
-1. **El error del primer cero y el menor autovalor caen exponencialmente en X.** −log₁₀ err₁ = 5.245 X − 13.46 y −log₁₀ λ_min = 5.264 X − 9.89, ajustados con X = 8…23 (rms 0.09 dex sobre un rango de 80 dex): unos **5.25 órdenes de magnitud, 12.1 nats, por cada unidad de X**. Además err₁ ≈ 10^3.9 · λ_min (la diferencia pasa de 3.4 a 3.96 dex al crecer X).
+1. **El error del primer cero y el menor autovalor caen exponencialmente en X.** −log₁₀ err₁ = 5.245 X − 13.46 y −log₁₀ λ_min = 5.264 X − 9.89, ajustados con X = 8…23 (rms 0.09 dex sobre un rango de 80 dex): unos **5.25 órdenes de magnitud, 12.1 nats, por cada unidad de X**. **Superado por la «Ley corregida» (5.33): esta serie estaba truncada por N.** Además err₁ ≈ 10^3.9 · λ_min (la diferencia pasa de 3.4 a 3.96 dex al crecer X).
 2. **El error crece exponencialmente con la altura del cero**: 0.40–0.43 dex por unidad de γ (≈ e^{0.9–1.0 γ}); es un ajuste aproximado, con curvatura al saturar cerca de 10⁻³.
 3. **La altura resuelta es lineal en X**: T\* ≈ 11.5 X − 23 (X ≥ 11); T\*/X sube de 6.6 a 10.4 y se queda en 10.4 en X = 19 y 23 (dos puntos: no afirmo que sea el límite). **Retirado: con N = 190 sigue creciendo (ver la actualización).**
 4. **Ceros por potencia de primo**: 1.25 (X=5), 3.0 (X=9), 4.7 (X=13), 7.9 (X=23). Cada potencia de primo «compra» más ceros cuanto mayor es X.
@@ -48,15 +48,37 @@ Dos ejecuciones nuevas con N = 190 (`x23_190.*`, `x29.*`, `contraste.py`):
 4. **Retirado:** el «plateau» T\*/X ≈ 10.4. Con N = 190 sale 10.61 (X = 23) y 10.96 (X = 29), y sigue creciendo.
 5. **Hipótesis (no demostrada):** en la tabla original N/X bajó de 14 (X = 5) a 5.65 (X = 23); si el truncamiento crece al disminuir N/X, los puntos de X grande estaban más recortados y la pendiente aparente 5.245 estaba subestimada. En X = 13 el efecto de N era de 0.055 dex (N = 100 frente a N = 130); en X = 23, de 0.75 dex.
 
-**Consecuencia.** Los coeficientes de la tabla (5.245 y 5.264) describen una serie truncada por N, no una ley convergida. Una pendiente corregida orientativa es ≈ 5.3 dex por unidad de X (12.2 nats), con solo X = 23 corregido y X = 29 con N = 190. Hasta que cada X tenga N convergido no hay ley cerrada. Pendiente: una tercera N en X = 23 (N = 250, en curso) para ver si el incremento se reduce.
+**Consecuencia.** Los coeficientes de la tabla (5.245 y 5.264) describen una serie truncada por N, no una ley convergida. Una pendiente corregida orientativa es ≈ 5.3 dex por unidad de X (12.2 nats), con solo X = 23 corregido y X = 29 con N = 190. Hasta que cada X tenga N convergido no hay ley cerrada. Tercera N en X = 23 (N = 250): +0.08 dex respecto a N = 190; ver «Ley corregida».
 
 Notas: el X = 29 repetido reproduce los mismos autovalores (determinista). Las raíces espurias de estas ejecuciones, 344.67 (X = 29) y 269.977 (X = 23), están pegadas al borde de la búsqueda (tmax = 345 y 270). La columna `dex_por_gamma` de las dos filas nuevas de `resultados.csv` es la diferencia entre el primer cero y el último de la serie consecutiva (aprox.), no un ajuste.
 
+## Ley corregida (3 dic 2026): puntos con N/X ≥ 9
+
+Con N ≳ 9·X el truncamiento por N deja de dominar (ver la actualización anterior). Seis puntos (`x13_130`, `x16_150`, `x17_160`, `x19_180`, `x23_250`, `x25_230`):
+
+| X | N | N/X | dps | λ_min | −log₁₀ λ_min | −log₁₀ err₁ | ceros consecutivos < 10⁻⁶ | T\* | T\*/X |
+|---|---|---|---|---|---|---|---|---|---|
+| 13 | 130 | 10.0 | 140 | 3.273·10⁻⁵⁹ | 58.49 | 54.64 | 42 | 127.5 | 9.81 |
+| 16 | 150 | 9.4 | 170 | 3.300·10⁻⁷⁵ | 74.48 | 70.59 | 60 | 163.0 | 10.19 |
+| 17 | 160 | 9.4 | 180 | 1.632·10⁻⁸⁰ | 79.79 | 75.88 | 65 | 173.4 | 10.20 |
+| 19 | 180 | 9.5 | 190 | 3.883·10⁻⁹¹ | 90.41 | 86.48 | 79 | 198.0 | 10.42 |
+| 23 | 250 | 10.9 | 230 | 1.218·10⁻¹¹² | 111.91 | 107.96 | 105 | 244.1 | 10.61 |
+| 25 | 230 | 9.2 | 250 | 2.628·10⁻¹²³ | 122.58 | 118.61 | 121 | 271.5 | 10.86 |
+
+1. **Ajuste lineal (6 puntos).** −log₁₀ err₁ = **5.334 (± 0.007)·X − 14.76** (rms 0.067 dex) y −log₁₀ λ_min = **5.343 (± 0.006)·X − 11.02** (rms 0.057 dex): unos 5.33 órdenes de magnitud (12.3 nats) por unidad de X. Un término cuadrático añadido sale en ~0.003 dex por unidad de X², indistinguible del ruido. Esto sustituye a 5.245 y 5.264 de la serie con N ≤ 130, que estaba truncada por N.
+2. **Dos contrastes con predicción escrita antes de ver el dato** (criterio fijado de antemano: 0.15 dex). X = 17: predicción 75.91 (recta de X = 13, 16, 19, 23), medido 75.88 (−0.03). X = 25: predicción 118.56 para err₁ y 122.54 para λ_min (recta de los cinco puntos anteriores), medido 118.61 y 122.58 (+0.05 y +0.04). Los dos pasan. Solo son dos contrastes, y el ajuste final ya los incluye.
+3. **Predicciones pendientes** (ajuste de seis puntos; −log₁₀ err₁ / −log₁₀ λ_min): X = 29: 139.92 / 143.93; X = 31: 150.59 / 154.62; X = 37: 182.59 / 186.68. Contrastarlas exige N ≳ 9·X: el intento de X = 29 con N = 260 murió tras construir la matriz y no dio resultado. X = 29 con N = 190 (N/X = 6.55; 139.84 y 143.82) cae sobre la recta (−0.08 y −0.11), pero no cuenta como contraste: su N/X es bajo y se conoció antes del ajuste.
+4. **Truncamiento medido.** X = 13: 0.055 dex (N = 100 → 130); X = 16: 0.10 (110 → 150); X = 19: 0.17 (120 → 180); X = 23: 0.83 (130 → 250). En X = 23, N = 130, 190 y 250 dan −log₁₀ err₁ = 107.13, 107.88 y 107.96: el incremento se reduce de 0.75 a 0.08 dex y el límite parece ≈ 108.0. «N ≳ 9·X» es una regla práctica deducida de estos datos, no una cota.
+5. **Alturas.** T\*/X = 9.81, 10.19, 10.20, 10.42, 10.61, 10.86 (X = 13 … 25), y 10.96 en X = 29 con N = 190: sigue creciendo, sin plateau. No ajusto una ley para T\*.
+6. **Cociente err₁/λ_min.** En dex: 3.85, 3.89, 3.91, 3.93, 3.95, 3.97 (X = 13 … 25). Crece despacio con X; no sé si satura.
+
+**Alcance.** Es una relación empírica de una construcción numérica, con seis puntos entre X = 13 y 25 y N/X ≥ 9.2. No he recalculado X ≤ 11 con N ≳ 9·X. No hay derivación teórica y no dice nada sobre la hipótesis de Riemann.
+
 ## Qué significa y qué no
 
-El «cómo» cuantitativo de esta construcción es una escalera geométrica: cada unidad de X añade ~5.25 dex de precisión, el error crece como e^{~γ} con la altura, y por eso la altura reconstruida crece linealmente con X (≈ 10 X). Los autovalores forman también una escalera: el primer salto λ₁/λ₀ crece de 5.7 dex (X=5) a 8.2 dex (X=17), y los saltos siguientes disminuyen (X=17: 8.2, 7.4, 6.8, 6.3, 6.1 dex); no he buscado una explicación.
+El «cómo» cuantitativo de esta construcción es una escalera geométrica: cada unidad de X añade ~5.33 dex de precisión (ley corregida), el error crece como e^{~γ} con la altura, y por eso la altura reconstruida crece linealmente con X (≈ 10 X). Los autovalores forman también una escalera: el primer salto λ₁/λ₀ crece de 5.7 dex (X=5) a 8.2 dex (X=17), y los saltos siguientes disminuyen (X=17: 8.2, 7.4, 6.8, 6.3, 6.1 dex); no he buscado una explicación.
 
-**No es una prueba ni un resultado sobre RH**: es una ley empírica de una construcción numérica, ajustada con X ≤ 23 (N ≤ 130), sin derivación teórica. No sé si esta cuantificación está publicada o se sigue de resultados conocidos sobre la positividad de Weil o sobre funciones de banda limitada; no la he visto en lo que he leído (la Introducción y el Teorema 1.1 de arXiv:2511.22755 y sus cifras para X = 9 y 13, reproducidas en E23). Extrapolar a X grande es una hipótesis, que la predicción de X = 100 permitiría contrastar. Los ceros de referencia son los de `mp.zetazero`.
+**No es una prueba ni un resultado sobre RH**: es una ley empírica de una construcción numérica, ajustada con X = 13–25 y N/X ≥ 9.2, sin derivación teórica. No sé si esta cuantificación está publicada o se sigue de resultados conocidos sobre la positividad de Weil o sobre funciones de banda limitada; no la he visto en lo que he leído (la Introducción y el Teorema 1.1 de arXiv:2511.22755 y sus cifras para X = 9 y 13, reproducidas en E23). Extrapolar a X grande es una hipótesis, que la predicción de X = 100 permitiría contrastar. Los ceros de referencia son los de `mp.zetazero`.
 
 ## Cómo reproducir
 
@@ -69,8 +91,8 @@ python3 resolucion.py 7  60  80  70  c7.json control    # control: pesos en n+1
 python3 analisis.py .                                   # tabla y ajustes sobre los x*.json
 ```
 
-Los 10 puntos de la tabla: X = 5 (N=70, dps 80, tmax 80), 7 (80, 100, 80), 8 (80, 100, 110), 9 (80, 100, 120), 11 (90, 130, 140), 13 (100, 140, 170), 16 (110, 170, 200), 17 (110, 180, 210), 19 (120, 190, 230), 23 (130, 230, 270); X = 23 tarda ~25 min en PC. Requisitos: `numpy`, `mpmath`. Ejecuciones nuevas: `python3 resolucion.py 23 190 230 270 x23_190.json` (~55 min en móvil) y `python3 resolucion.py 29 190 300 345 x29.json` (~70 min en móvil); `python3 contraste.py x29.json` compara con la ley ajustada con N ≤ 130. `analisis.py` ignora los `x*_*.json` (variantes de N), de modo que `x23_190.json` no entra en sus ajustes; `x29.json` (N = 190) sí entra, mezclado con los de N ≤ 130.
+Los 10 puntos de la tabla: X = 5 (N=70, dps 80, tmax 80), 7 (80, 100, 80), 8 (80, 100, 110), 9 (80, 100, 120), 11 (90, 130, 140), 13 (100, 140, 170), 16 (110, 170, 200), 17 (110, 180, 210), 19 (120, 190, 230), 23 (130, 230, 270); X = 23 tarda ~25 min en PC. Requisitos: `numpy`, `mpmath`. Ejecuciones nuevas: `python3 resolucion.py 23 190 230 270 x23_190.json` (~55 min en móvil) y `python3 resolucion.py 29 190 300 345 x29.json` (~70 min en móvil); `python3 contraste.py x29.json` compara con la ley ajustada con N ≤ 130. `analisis.py` ignora los `x*_*.json` (variantes de N), de modo que `x23_190.json` no entra en sus ajustes; `x29.json` (N = 190) sí entra, mezclado con los de N ≤ 130. Puntos de la ley corregida (`X N dps tmax`): `13 130 140 170`, `16 150 170 200`, `17 160 180 210`, `19 180 190 230`, `23 250 230 270`, `25 230 250 290`; en móvil, X = 19 (N = 180) tarda 22 min en construir la matriz, X = 25 (N = 230) 60 min y X = 23 (N = 250) ~75 min en total (aprox.). Ejecutar un solo cálculo a la vez: dos cálculos grandes en paralelo pueden ser matados por el sistema.
 
 ## Pendiente
 
-Derivar o refutar la ley (¿tiene una cota analítica tipo prolate?); N → ∞ para separar el truncamiento (tercera N en X = 23 en curso); X = 31 y X = 100 (> 520 dígitos; coste estimado de ~1 día en PC, sin medir); si la pendiente de 0.42 dex/γ y T\*/X ≈ 10.4 son asintóticos; si el mismo ajuste vale con otros conjuntos de «primos» (por ejemplo, primos de un cuerpo de funciones).
+Derivar o refutar la ley (¿tiene una cota analítica tipo prolate?); N → ∞ (en X = 23, N = 130, 190 y 250 dan 107.13, 107.88 y 107.96; el límite parece ≈ 108.0); X = 29 con N = 260 (el primer intento murió) y X = 31, 37 con N ≳ 9·X; X = 100 (> 520 dígitos; coste estimado de ~1 día en PC, sin medir); si la pendiente de 0.42 dex/γ y T\*/X ≈ 10.4 son asintóticos; si el mismo ajuste vale con otros conjuntos de «primos» (por ejemplo, primos de un cuerpo de funciones).
