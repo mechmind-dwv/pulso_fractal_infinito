@@ -67,18 +67,30 @@ Con N ≳ 9·X el truncamiento por N deja de dominar (ver la actualización ante
 
 1. **Ajuste lineal (6 puntos).** −log₁₀ err₁ = **5.334 (± 0.007)·X − 14.76** (rms 0.067 dex) y −log₁₀ λ_min = **5.343 (± 0.006)·X − 11.02** (rms 0.057 dex): unos 5.33 órdenes de magnitud (12.3 nats) por unidad de X. Un término cuadrático añadido sale en ~0.003 dex por unidad de X², indistinguible del ruido. Esto sustituye a 5.245 y 5.264 de la serie con N ≤ 130, que estaba truncada por N.
 2. **Dos contrastes con predicción escrita antes de ver el dato** (criterio fijado de antemano: 0.15 dex). X = 17: predicción 75.91 (recta de X = 13, 16, 19, 23), medido 75.88 (−0.03). X = 25: predicción 118.56 para err₁ y 122.54 para λ_min (recta de los cinco puntos anteriores), medido 118.61 y 122.58 (+0.05 y +0.04). Los dos pasan. Solo son dos contrastes, y el ajuste final ya los incluye.
-3. **Predicciones pendientes** (ajuste de seis puntos; −log₁₀ err₁ / −log₁₀ λ_min): X = 29: 139.92 / 143.93; X = 31: 150.59 / 154.62; X = 37: 182.59 / 186.68. Contrastarlas exige N ≳ 9·X: el intento de X = 29 con N = 260 murió tras construir la matriz y no dio resultado. X = 29 con N = 190 (N/X = 6.55; 139.84 y 143.82) cae sobre la recta (−0.08 y −0.11), pero no cuenta como contraste: su N/X es bajo y se conoció antes del ajuste.
+3. **Predicciones pendientes** (ajuste de seis puntos; −log₁₀ err₁ / −log₁₀ λ_min): X = 29: 139.92 / 143.93; X = 31: 150.59 / 154.62; X = 37: 182.59 / 186.68. Contrastarlas exige N ≳ 9·X. X = 29 con N = 260 se ejecutó después: ver la «Actualización (5 dic 2026)» (no pasó, por poco). X = 29 con N = 190 (N/X = 6.55; 139.84 y 143.82) cae sobre la recta (−0.08 y −0.11), pero no cuenta como contraste: su N/X es bajo y se conoció antes del ajuste.
 4. **Truncamiento medido.** X = 13: 0.055 dex (N = 100 → 130); X = 16: 0.10 (110 → 150); X = 19: 0.17 (120 → 180); X = 23: 0.83 (130 → 250). En X = 23, N = 130, 190 y 250 dan −log₁₀ err₁ = 107.13, 107.88 y 107.96: el incremento se reduce de 0.75 a 0.08 dex y el límite parece ≈ 108.0. «N ≳ 9·X» es una regla práctica deducida de estos datos, no una cota.
 5. **Alturas.** T\*/X = 9.81, 10.19, 10.20, 10.42, 10.61, 10.86 (X = 13 … 25), y 10.96 en X = 29 con N = 190: sigue creciendo, sin plateau. No ajusto una ley para T\*.
 6. **Cociente err₁/λ_min.** En dex: 3.85, 3.89, 3.91, 3.93, 3.95, 3.97 (X = 13 … 25). Crece despacio con X; no sé si satura.
 
-**Alcance.** Es una relación empírica de una construcción numérica, con seis puntos entre X = 13 y 25 y N/X ≥ 9.2. No he recalculado X ≤ 11 con N ≳ 9·X. No hay derivación teórica y no dice nada sobre la hipótesis de Riemann.
+**Alcance.** Es una relación empírica de una construcción numérica, con seis puntos entre X = 13 y 25 y N/X ≥ 9.2; el de X = 29 (N/X = 9.0) queda por encima de la recta de los seis. No he recalculado X ≤ 11 con N ≳ 9·X. No hay derivación teórica y no dice nada sobre la hipótesis de Riemann.
+
+## Actualización (5 dic 2026): X = 29 con N = 260
+
+| X | N | N/X | dps | λ_min | −log₁₀ λ_min | −log₁₀ err₁ | ceros consecutivos < 10⁻⁶ | T\* | T\*/X |
+|---|---|---|---|---|---|---|---|---|---|
+| 29 | 260 | 9.0 | 300 | 8.086·10⁻¹⁴⁵ | 144.09 | 140.11 | 150 | 318.9 | 10.99 |
+
+1. **El contraste no pasa, por poco.** Predicción escrita antes de ejecutar (ajuste de seis puntos): −log₁₀ err₁ = 139.92 y −log₁₀ λ_min = 143.93, con un margen fijado de 0.15 dex. Medido: 140.11 y 144.09 (+0.19 y +0.16). Es resultado negativo, en el sentido de más precisión que la predicha.
+2. **Efecto de N en X = 29.** Con N = 190 (N/X = 6.55) salió 139.84; N = 260 añade 0.27 dex. En X = 23 el último incremento (N = 190 → 250) fue de 0.08 dex. No sé si N = 260 está del todo convergido en X = 29 (N/X = 9.0, algo por debajo de los demás puntos).
+3. **Siete puntos (X = 13 … 29).** Ajuste lineal: −log₁₀ err₁ = 5.342 (± 0.006)·X − 14.91, rms 0.082 dex, con residuos en forma de U. Añadiendo un término cuadrático, a₂ = +0.0026 ± 0.0006 dex por unidad de X² (4σ formal, que no incluye el truncamiento por N) y el rms baja a 0.041. Para λ_min: 5.351 (± 0.005)·X − 11.15, rms 0.069; a₂ = +0.0021 ± 0.0006 (3.5σ), rms 0.038. Pendientes locales de err₁: 5.32 (13–16), 5.29 (16–17), 5.30 (17–19), 5.37 (19–23), 5.33 (23–25), 5.37 (25–29). Lectura: pendiente algo creciente con X; con siete puntos no es concluyente.
+4. **Predicciones que discriminan** (−log₁₀ err₁; lineal / cuadrática): X = 31: 150.71 / 150.89; X = 37: 182.76 / 183.35 (0.6 dex de diferencia). Para λ_min: X = 31: 154.72 / 154.87; X = 37: 186.83 / 187.31. Contrastarlas exige N ≳ 9·X.
+5. **Altura.** 150 ceros consecutivos, T\* = 318.9, T\*/X = 10.99. err₁/λ_min = 10^3.99. La matriz se construyó en 4702 s en el móvil.
 
 ## Qué significa y qué no
 
 El «cómo» cuantitativo de esta construcción es una escalera geométrica: cada unidad de X añade ~5.33 dex de precisión (ley corregida), el error crece como e^{~γ} con la altura, y por eso la altura reconstruida crece linealmente con X (≈ 10 X). Los autovalores forman también una escalera: el primer salto λ₁/λ₀ crece de 5.7 dex (X=5) a 8.2 dex (X=17), y los saltos siguientes disminuyen (X=17: 8.2, 7.4, 6.8, 6.3, 6.1 dex); no he buscado una explicación.
 
-**No es una prueba ni un resultado sobre RH**: es una ley empírica de una construcción numérica, ajustada con X = 13–25 y N/X ≥ 9.2, sin derivación teórica. No sé si esta cuantificación está publicada o se sigue de resultados conocidos sobre la positividad de Weil o sobre funciones de banda limitada; no la he visto en lo que he leído (la Introducción y el Teorema 1.1 de arXiv:2511.22755 y sus cifras para X = 9 y 13, reproducidas en E23). Extrapolar a X grande es una hipótesis, que la predicción de X = 100 permitiría contrastar. Los ceros de referencia son los de `mp.zetazero`.
+**No es una prueba ni un resultado sobre RH**: es una ley empírica de una construcción numérica, ajustada con X = 13–29 y N/X ≥ 9.0, sin derivación teórica. No sé si esta cuantificación está publicada o se sigue de resultados conocidos sobre la positividad de Weil o sobre funciones de banda limitada; no la he visto en lo que he leído (la Introducción y el Teorema 1.1 de arXiv:2511.22755 y sus cifras para X = 9 y 13, reproducidas en E23). Extrapolar a X grande es una hipótesis, que la predicción de X = 100 permitiría contrastar. Los ceros de referencia son los de `mp.zetazero`.
 
 ## Cómo reproducir
 
@@ -95,4 +107,4 @@ Los 10 puntos de la tabla: X = 5 (N=70, dps 80, tmax 80), 7 (80, 100, 80), 8 (80
 
 ## Pendiente
 
-Derivar o refutar la ley (¿tiene una cota analítica tipo prolate?); N → ∞ (en X = 23, N = 130, 190 y 250 dan 107.13, 107.88 y 107.96; el límite parece ≈ 108.0); X = 29 con N = 260 (el primer intento murió) y X = 31, 37 con N ≳ 9·X; X = 100 (> 520 dígitos; coste estimado de ~1 día en PC, sin medir); si la pendiente de 0.42 dex/γ y T\*/X ≈ 10.4 son asintóticos; si el mismo ajuste vale con otros conjuntos de «primos» (por ejemplo, primos de un cuerpo de funciones).
+Derivar o refutar la ley (¿tiene una cota analítica tipo prolate?); N → ∞ (en X = 23, N = 130, 190 y 250 dan 107.13, 107.88 y 107.96; el límite parece ≈ 108.0); X = 31 y 37 con N ≳ 9·X (discriminan entre ajuste lineal y cuadrático); X = 100 (> 520 dígitos; coste estimado de ~1 día en PC, sin medir); si la pendiente de 0.42 dex/γ y T\*/X ≈ 10.4 son asintóticos; si el mismo ajuste vale con otros conjuntos de «primos» (por ejemplo, primos de un cuerpo de funciones).
