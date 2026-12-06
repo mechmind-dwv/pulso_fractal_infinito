@@ -105,6 +105,18 @@ Con N ≳ 9·X el truncamiento por N deja de dominar (ver la actualización ante
 
 **Alcance.** Es una relación empírica de una construcción numérica, entre X = 13 y 37, sin derivación teórica y sin relación demostrada con la hipótesis de Riemann. Con nueve puntos, la forma cuadrática es la mejor de las que he probado, no una ley establecida; no sé si el crecimiento de la pendiente continúa, se satura o es en parte un efecto de N. X ≤ 11 sin recalcular con N ≳ 9·X. No sé si algo así está publicado.
 
+## Actualización (6 dic 2026, tarde): X = 31 con N = 340 (contraste de truncamiento)
+
+| X | N | N/X | dps | λ_min | −log₁₀ λ_min | −log₁₀ err₁ | ceros consecutivos < 10⁻⁶ | T\* | T\*/X |
+|---|---|---|---|---|---|---|---|---|---|
+| 31 | 340 | 11.0 | 320 | 1.196·10⁻¹⁵⁵ | 154.92 | 150.93 | 166 | 344.7 | 11.12 |
+
+1. **Predicción escrita antes de ver el dato.** Con N = 295 (N/X = 9.5) X = 31 daba −log₁₀ err₁ = 150.88 y −log₁₀ λ_min = 154.88. Esperaba un incremento de +0.03 a +0.12 dex (referencias: X = 29, N/X 9.0 → 11.0: +0.07; X = 23, N/X 8.3 → 10.9: +0.08). Criterio fijado de antemano: ≤ 0.12 → el truncamiento a N/X ≈ 9.5 es pequeño; ≥ 0.20 → hay que reajustar con puntos corregidos; entre medias, zona gris.
+2. **Resultado.** N = 340 da 150.93 y 154.92: incrementos de **+0.05 y +0.04 dex**, dentro del rango previsto. El truncamiento a N/X ≈ 9.5 es de unos 0.05 dex en este punto. Sin raíces espurias.
+3. **Ajuste con nueve puntos** (X = 13, 16, 17, 19, 23, 25, 29 con N = 320, 31 con N = 340, 37; sustituye al de la actualización anterior). −log₁₀ err₁: lineal 5.360·X − 15.23, rms 0.129; cuadrático 0.00206·X² + 5.2585·X − 14.096, rms 0.050, a₂ = +0.0021 ± 0.0003 (incertidumbre formal). −log₁₀ λ_min: lineal 5.366·X − 11.44, rms 0.113; cuadrático 0.00179·X² + 5.2779·X − 10.447, rms 0.045, a₂ = +0.0018 ± 0.0003. Predicción de este ajuste para X = 37 (err₁): 183.09 (lineal) y 183.28 (cuadrática); medido 183.25.
+4. **Prueba de sensibilidad (corrección supuesta, no medida).** Sumando +0.05 dex a los puntos con N/X entre 9.2 y 9.5 (X = 16, 17, 19, 25, 37), el ajuste cuadrático da rms 0.032 y a₂ = +0.0021; con +0.10 dex, rms 0.038 y a₂ = +0.0022; el lineal se queda en rms 0.128 y 0.133. La curvatura no desaparece con esas correcciones; si acaso, aumenta ligeramente. Solo he medido el truncamiento en X = 23, 29 y 31.
+5. **Alcance.** Una curvatura positiva y pequeña (≈ +0.002 dex por unidad de X²) sobrevive a los controles de truncamiento que he podido hacer. Sigue siendo una relación empírica de una construcción numérica, sin derivación teórica; la forma cuadrática es la mejor ajustada, no una ley establecida. Sin medir: el truncamiento de X = 16, 17, 19 y 25 a sus N, y el comportamiento de X = 41 en adelante.
+
 ## Qué significa y qué no
 
 El «cómo» cuantitativo de esta construcción es una escalera geométrica: cada unidad de X añade ~5.3 – 5.5 dex de precisión (ley corregida; la pendiente crece despacio con X, ver la actualización del 6 dic), el error crece como e^{~γ} con la altura, y por eso la altura reconstruida crece linealmente con X (≈ 10 X). Los autovalores forman también una escalera: el primer salto λ₁/λ₀ crece de 5.7 dex (X=5) a 8.2 dex (X=17), y los saltos siguientes disminuyen (X=17: 8.2, 7.4, 6.8, 6.3, 6.1 dex); no he buscado una explicación.
@@ -126,4 +138,4 @@ Los 10 puntos de la tabla: X = 5 (N=70, dps 80, tmax 80), 7 (80, 100, 80), 8 (80
 
 ## Pendiente
 
-Derivar o refutar la ley (¿tiene una cota analítica tipo prolate?); N → ∞ (en X = 23, N = 130, 190 y 250 dan 107.13, 107.88 y 107.96; el límite parece ≈ 108.0); X = 41 con N ≳ 9·X para contrastar el ajuste cuadrático (orientativo: 204.9 en −log₁₀ err₁); X = 100 (> 520 dígitos; coste estimado de ~1 día en PC, sin medir); si la pendiente de 0.42 dex/γ y T\*/X ≈ 10.4 son asintóticos; si el mismo ajuste vale con otros conjuntos de «primos» (por ejemplo, primos de un cuerpo de funciones).
+Derivar o refutar la ley (¿tiene una cota analítica tipo prolate?); N → ∞ (en X = 23, N = 130, 190 y 250 dan 107.13, 107.88 y 107.96; el límite parece ≈ 108.0); X = 41 con N ≈ 9.5·X (≈ 390) para contrastar el ajuste cuadrático (orientativo: ≈ 205 en −log₁₀ err₁); X = 100 (> 520 dígitos; coste estimado de ~1 día en PC, sin medir); si la pendiente de 0.42 dex/γ y T\*/X ≈ 10.4 son asintóticos; si el mismo ajuste vale con otros conjuntos de «primos» (por ejemplo, primos de un cuerpo de funciones).

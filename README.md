@@ -4,7 +4,7 @@
 
 ### Una lectura geométrica y espectral de la Hipótesis de Riemann
 
-**PFI-01** · Programa de investigación computacional · **v0.16**
+**PFI-01** · Programa de investigación computacional · **v0.17**
 
 *Benjamín Cabeza Durán*
 
@@ -309,6 +309,8 @@ Citadas de memoria salvo las que llevan enlace; conviene verificar los datos bib
 ---
 
 ## Historial de versiones
+
+**v0.17** — E28: X = 31 con N = 340 sube solo +0.05 dex respecto a N = 295 (truncamiento pequeño a N/X ≈ 9.5); la curvatura sobrevive a la prueba de sensibilidad (`ley_resolucion/`).
 
 **v0.16** — E28: X = 29 (N = 320), 31 y 37; el ajuste lineal falla en X = 37 (+0.34 dex) y el cuadrático pasa; añadido `resolucion2.py` (paralelo, con caché reanudable) (`ley_resolucion/`).
 
