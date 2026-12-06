@@ -1,4 +1,4 @@
-# Registro de ensayos (v0.15)
+# Registro de ensayos (v0.16)
 
 Cada ensayo: pregunta, resultado frente a teoría, control, veredicto. Lo no verificado está marcado. El registro más detallado (con los números de cada ejecución) está en el cuaderno de ensayos; aquí van los resultados que sostiene el repositorio.
 
@@ -31,7 +31,7 @@ Cada ensayo: pregunta, resultado frente a teoría, control, veredicto. Lo no ver
 | E25 | Grafo cuántico con longitudes ln p | Nulo y esperado (GUE por simetría) |
 | E26 | P(s) de los ceros a t bajo frente a GUE y CUE finito | Parcial |
 | E27 | Parte I de Alpöge–Claude: reproducción numérica | Sólido (fórmulas); no comprueba (M) |
-| E28 | Ley de resolución de la forma de Weil con primos ≤ X | Parcial (empírico, X = 13–29; contrastes superados en X = 17 y 25, no superado por poco en X = 29) |
+| E28 | Ley de resolución de la forma de Weil con primos ≤ X | Parcial (empírico, X = 13–37; ajuste cuadrático superado en X = 31 y 37; el lineal falla en X = 29 y 37) |
 
 ## Resultados clave
 
@@ -113,6 +113,7 @@ Cada ensayo: pregunta, resultado frente a teoría, control, veredicto. Lo no ver
 - **E28, actualización (2 dic):** con X = 29 y N = 190 la predicción falló por 1.2 dex (umbral 0.3). En X = 23, N = 130 → 190 mejora 0.75 dex: la serie con N ≤ 130 estaba truncada por N. Retirado el plateau T\*/X ≈ 10.4 (10.6 y 11.0 con N = 190). Se mantiene err₁/λ_min ≈ 10^3.96–10^3.98 (independiente de N). Pendiente: tercera N (X = 23, N = 250).
 - **E28, ley corregida (3 dic):** con N/X ≥ 9 (X = 13, 16, 17, 19, 23, 25) −log₁₀ err₁ = 5.334 X − 14.76 (rms 0.067 dex) y −log₁₀ λ_min = 5.343 X − 11.02. Predicciones escritas antes: X = 17 (75.91; medido 75.88) y X = 25 (118.56 y 122.54; medido 118.61 y 122.58), dentro del umbral de 0.15 dex. En X = 23, N = 130, 190 y 250 dan 107.13, 107.88 y 107.96. T\*/X sigue creciendo (9.8 → 10.9). Pendiente: X = 29 (N ≳ 9X), 31 y 37; sin derivación teórica.
 - **E28, X = 29 (5 dic):** N = 260 da −log₁₀ err₁ = 140.11 y −log₁₀ λ_min = 144.09, frente a 139.92 y 143.93 predichos (+0.19 y +0.16; umbral 0.15): no pasa, por poco. Con siete puntos el rms lineal es 0.082 dex y un término cuadrático (+0.0026 ± 0.0006) lo baja a 0.041: curvatura leve sugerida, no concluyente. Pendiente: X = 31 y 37 (predicciones 150.71 / 150.89 y 182.76 / 183.35) con N ≳ 9X.
+- **E28, X = 31 y 37 (6 dic):** X = 29 con N = 320 da 140.18 (N = 260 estaba casi convergido, +0.07) y queda +0.26 dex sobre el ajuste lineal de seis puntos. X = 31 (N = 295): −log₁₀ err₁ = 150.88, dentro de 0.15 de las dos formas (lineal 150.75, cuadrática 150.98). X = 37 (N = 350): 183.25, +0.34 sobre la lineal (182.91, no pasa) y −0.13 sobre la cuadrática (183.38, pasa). Con nueve puntos rms 0.13 (lineal) frente a 0.046 (cuadrático, a₂ = +0.0021 ± 0.0003 formal); pendiente creciente de ≈ 5.3 a ≈ 5.5. Cautela: truncamiento por N de ~0.05 – 0.1 dex en N/X ≈ 9.5 sin medir. X = 31 y 37 con `resolucion2.py` (verificado contra el original en tres casos pequeños).
 
 ## Retractaciones y errores corregidos
 
