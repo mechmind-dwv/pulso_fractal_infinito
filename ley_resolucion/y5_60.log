@@ -1,0 +1,25 @@
+cache: 0 J y 0 D ya hechas; pendientes 182; procesos 4
+  integrales 50/182  (7 s)
+  integrales 100/182  (11 s)
+  integrales 150/182  (14 s)
+integrales listas (16 s)
+matriz construida en 17 s
+menores autovalores de QW (par): ['1.12435e-17', '5.70508e-12', '4.37047e-7', '0.0023961', '0.607002', '0.853175']
+12 raices reales positivas en (0, 60)  (t = 29 s)
+  k   cero de Riemann (mp.zetazero)        raiz mas cercana - cero     coincide?
+  1         14.1347251417347                 2.94e-14
+  2         21.0220396387716                 1.47e-11
+  3         25.0108575801457                 4.99e-10
+  4         30.4248761258595                  8.21e-8
+  5         32.9350615877392                  6.45e-7
+  6         37.5861781588257                  1.41e-5
+  7         40.9187190121475                 0.000273
+  8          43.327073280915                 0.000911
+  9         48.0051508811672                   0.0189
+ 10         49.7738324776723                   0.0575
+ 11         52.9703214777145                   0.0741
+ 12         56.4462476970634                    0.193
+ceros en el rango: 12; reproducidos a < 1e-30: 0; a < 1e-6: 5
+ceros consecutivos desde k=1 a < 1e-6: 5 (hasta t = 32.9351); X = 5, t/X = 6.59
+raices que no son ceros de Riemann (espurias): 0 []
+guardado y5_60.json

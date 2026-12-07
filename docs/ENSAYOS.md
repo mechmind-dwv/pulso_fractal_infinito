@@ -1,4 +1,4 @@
-# Registro de ensayos (v0.18)
+# Registro de ensayos (v0.19)
 
 Cada ensayo: pregunta, resultado frente a teoría, control, veredicto. Lo no verificado está marcado. El registro más detallado (con los números de cada ejecución) está en el cuaderno de ensayos; aquí van los resultados que sostiene el repositorio.
 
@@ -31,7 +31,7 @@ Cada ensayo: pregunta, resultado frente a teoría, control, veredicto. Lo no ver
 | E25 | Grafo cuántico con longitudes ln p | Nulo y esperado (GUE por simetría) |
 | E26 | P(s) de los ceros a t bajo frente a GUE y CUE finito | Parcial |
 | E27 | Parte I de Alpöge–Claude: reproducción numérica | Sólido (fórmulas); no comprueba (M) |
-| E28 | Ley de resolución de la forma de Weil con primos ≤ X | Parcial (empírico, X = 13–41; ajuste cuadrático superado en X = 31, 37 y 41; el lineal falla en X = 29, 37 y 41) |
+| E28 | Ley de resolución de la forma de Weil con primos ≤ X | Parcial (empírico, X = 5–41; hipótesis e^(−4πX) con constante elegida tras ver los datos; predicciones previas: λ_min acierta en X = 7, 9, 11; err₁ falla en X = 5 y 7) |
 
 ## Resultados clave
 
@@ -116,6 +116,7 @@ Cada ensayo: pregunta, resultado frente a teoría, control, veredicto. Lo no ver
 - **E28, X = 31 y 37 (6 dic):** X = 29 con N = 320 da 140.18 (N = 260 estaba casi convergido, +0.07) y queda +0.26 dex sobre el ajuste lineal de seis puntos. X = 31 (N = 295): −log₁₀ err₁ = 150.88, dentro de 0.15 de las dos formas (lineal 150.75, cuadrática 150.98). X = 37 (N = 350): 183.25, +0.34 sobre la lineal (182.91, no pasa) y −0.13 sobre la cuadrática (183.38, pasa). Con nueve puntos rms 0.13 (lineal) frente a 0.046 (cuadrático, a₂ = +0.0021 ± 0.0003 formal); pendiente creciente de ≈ 5.3 a ≈ 5.5. Cautela: truncamiento por N de ~0.05 – 0.1 dex en N/X ≈ 9.5 sin medir. X = 31 y 37 con `resolucion2.py` (verificado contra el original en tres casos pequeños).
 - **E28, X = 31 con N = 340 (6 dic):** −log₁₀ err₁ = 150.93 y −log₁₀ λ_min = 154.92, +0.05 y +0.04 dex sobre N = 295 (previsto +0.03 a +0.12): el truncamiento a N/X ≈ 9.5 es pequeño. Con nueve puntos: lineal rms 0.129, cuadrático 0.050 (a₂ = +0.0021 ± 0.0003 formal). Sumando +0.05 o +0.10 dex supuestos a los puntos de N/X ≈ 9.5, la curvatura se mantiene (a₂ = +0.0021 y +0.0022). Pendiente: X = 41 con N ≈ 390.
 - **E28, X = 41 con N = 390 (7 dic):** −log₁₀ err₁ = 204.86 y −log₁₀ λ_min = 208.88, frente a lo predicho antes (lineal 204.53 / 208.59, cuadrática 204.96 / 208.96): +0.33 y +0.29 sobre la lineal (no pasa), −0.10 y −0.08 sobre la cuadrática (pasa). Con diez puntos: lineal rms 0.150, cuadrático 0.050 (a₂ = +0.0018 ± 0.0002 formal, antes +0.0021). Pendiente local de ≈ 5.3 a ≈ 5.4; con un cúbico, a₃ ≈ −6·10⁻⁵. No sé si la pendiente satura. Pendiente: X = 43 – 50 con N ≈ 9.5·X.
+- **E28, hipótesis e^(−4πX) (7 dic):** con X = 13…41 el ajuste libre da s = 5.4586 ± 0.008 dex por unidad (4π/ln 10 = 5.4575); la constante la elegí viendo los datos. Ajustado con X ≥ 13 y s = 4π/ln 10, las predicciones escritas antes dieron: λ_min en X = 7, 9, 11 a +0.03, +0.04, −0.02 (pasa); err₁ en X = 9 y 11 a +0.12 y +0.02 (pasa), en X = 7 y 5 a +0.19 y +0.38 (falla). Con 14 puntos (X = 5…41): λ_min rms 0.032 (dos parámetros libres, s fija); err₁ necesita un término 4.43/X (rms 0.032 frente a 0.075 sin él). El cuadrático da rms 0.22 en ese rango y se abandona. La pendiente local s + c/X (c ≈ −2.1) explica la curvatura aparente. Sin derivación teórica. Pendiente: X = 43–50 (X = 50: err₁ 253.56, λ_min 257.57).
 
 ## Retractaciones y errores corregidos
 
