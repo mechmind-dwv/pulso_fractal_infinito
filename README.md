@@ -29,7 +29,7 @@ Los ceros ya están medidos; aquí se pregunta de dónde sale esa estructura. Ca
 | SYK N=22 frente a los ceros | Misma clase GUE en ⟨r⟩, P(s), Δ₃ y R₂ (RMS 0.020; control N=16 GOE: 0.089). Comparten clase estadística, **no origen** | Positivo |
 | `xp` en una caja (Berry–Keating) | Da un peine rígido (⟨r⟩ = 1), no GUE. Parte del artefacto de rejilla está documentado | Negativo |
 | Jacobi inverso con 80 ceros | Indistinguible de GUE (rms 3.02 frente a 3.70 ± 0.38). No identifica un operador | Negativo |
-| Positividad de Weil | La matriz construida solo con primos coincide con la de los ceros a 1e-10; autovalor mínimo > 0 | Positivo (comprobación, no prueba) |
+| Positividad de Weil | La matriz construida con primos (más los términos arquimediano y de polos) coincide con la de los ceros a 1e-10; autovalor mínimo > 0 | Positivo (comprobación, no prueba) |
 | ψ(x) desde los ceros | Error RMS de reconstrucción: 0.743 con 10 ceros, 0.022 con 10⁵; control con γ al azar ≈ 2.5 | Positivo |
 | Enteros → ceros (`ensayo3_enteros_y_ceros/`) | Con M = N_RS = ⌊√(t/2π)⌋ enteros se fijan el 96.8 % de los ceros a t = 10⁴ | Positivo |
 | GUE + primos insertados | Falla: ⟨r⟩ baja a 0.580 y el «silencio» de la suma sobre ceros es 2.68 frente a 0.01 en los ceros reales | Negativo |
@@ -37,7 +37,7 @@ Los ceros ya están medidos; aquí se pregunta de dónde sale esa estructura. Ca
 | E18: x^(−1/2)(ψ(x) − x) hasta 10⁷ | Ver abajo. Barrido en K: RMS 0.078 (100 ceros) → 0.002 (10⁶ ceros) | Positivo |
 | E19: ceros frente a CUE de tamaño efectivo | La correlación de espaciados a 10¹²–10²² sigue a CUE(N_eff) (Bogomolny et al. 2006) y tiende a GUE; no explica el ⟨r⟩ alto a t bajo | Parcial |
 | E20: corrección de Bogomolny–Keating a R₂(s) | La primera corrección sobrecorrige a t ≲ 10⁶: la amplitud medida es 0.35–0.48 de la prevista y sube con la altura. A 10¹²–10²² la corrección queda bajo el ruido de una ventana. No refuta BK | Negativo/parcial |
-| E21: fórmula completa de Bogomolny–Keating para R₂(s) | Sin expandir y sin parámetros (solo primos y ζ(1+iε)), reproduce R₂ de los ceros a t bajo: χ²/bin 1.4 frente a 7.8 de GUE (t ≈ 4×10⁴) y 3.7 frente a 31.6 (t ≈ 6.5×10⁵). El primer orden de E20 fallaba por no converger el desarrollo en 1/ρ². Resultado conocido en esencia; aquí reproducido | Positivo |
+| E21: fórmula completa de Bogomolny–Keating para R₂(s) | Sin expandir y sin parámetros (solo primos y ζ(1+iε)), reproduce R₂ de los ceros a t bajo: χ²/bin 1.4 frente a 7.8 de GUE (t ≈ 4×10⁴) y 3.7 frente a 31.6 (t ≈ 6.5×10⁵). El primer orden de E20 fallaba por no converger el desarrollo en 1/ρ². Resultado conocido en esencia; aquí reproducido. Es una heurística de BK truncada en primos y potencias, no una fórmula exacta de los ceros | Positivo |
 | E22: pico K(τ = 1) ≈ 41 | Identidad exacta K(1) = \|Σ e^{2πi dₙ}\|²/N con dₙ el conteo de Turing; refleja que Var S(t) ≈ 0.11 es pequeña (Selberg), no un artefacto de discretización | Positivo |
 
 ### E18. La oscilación de los primos con 100 ceros
@@ -62,7 +62,7 @@ Una nota de método: una primera ejecución dio un cociente 1.971 contra ln²x/8
 
 ### E23. Los ceros desde los primos (forma de Weil, Connes–Consani–Moscovici)
 
-`connes_zst.py` (numpy) y `connes_mp.py` (mpmath). Se construye la forma cuadrática de Weil QW_λ con **solo los primos ≤ X** (más la parte arquimediana), en una base de senos/cosenos sobre [0, ln X]; el autovector del menor autovalor da una función racional Σ cₙ/(z − 2πn/L) cuyas raíces reales se comparan con los ceros de Riemann.
+`connes_zst.py` (numpy) y `connes_mp.py` (mpmath). Se construye la forma cuadrática de Weil QW_λ con la suma truncada sobre potencias de primos p^m ≤ X **más** los términos arquimediano y de polos (W₀,₂) de la fórmula explícita, en una base de senos/cosenos sobre [0, ln X]; el autovector del menor autovalor da una función racional Σ cₙ/(z − 2πn/L) cuyas raíces reales se comparan con los ceros de Riemann.
 
 | Configuración | Resultado |
 |---|---|
@@ -93,7 +93,7 @@ Reproducido de forma idéntica en dos máquinas (la mía y Termux), tanto X = 13
 | Control: reales al azar de precisión completa | 0 relaciones |
 | Control: relación plantada 3γ₁ − 2γ₂ + 5γ₃ − γₖ = 0 | Recuperada exacta |
 
-Resultado nulo y esperado: matroide libre dentro del alcance del método (≈ 8–12 términos, coeficientes ≤ 10⁴–10⁵). No prueba LI. Reproducido en dos máquinas. Corrección propia: el primer control al azar usaba reales de 53 bits, que sí tienen relación entera.
+Resultado nulo y esperado: matroide libre dentro del alcance del método (≈ 8–12 términos, coeficientes ≤ 10⁴–10⁵). No prueba LI, que es una conjetura abierta (la equivalencia con el matroide libre es definicional y exige todos los subconjuntos finitos). Reproducido en dos máquinas. Corrección propia: el primer control al azar usaba reales de 53 bits, que sí tienen relación entera.
 
 ---
 
@@ -133,7 +133,7 @@ Carpeta `alpoge_claude/`. Se reproducen las fórmulas y ejemplos de la Parte I d
 
 ### E28. Ley de resolución: cuántos ceros reproducen los primos ≤ X
 
-Carpeta `ley_resolucion/`. Con el código de E23 en precisión múltiple y X = 5…23 (N = 70–130, hasta 230 dígitos): el menor autovalor de la forma de Weil y el error del primer cero caen como 10^(−5.25 X): −log₁₀ err₁ = 5.245 X − 13.46 y −log₁₀ λ_min = 5.264 X − 9.89 (X ≥ 8, rms 0.09 dex; ~12.1 nats por unidad de X); el error de cada cero crece como e^(~γ) con la altura (0.40–0.43 dex por unidad de γ), de modo que la altura reconstruida (ceros consecutivos a < 10⁻⁶) es lineal en X: T\* ≈ 11.5 X − 23 (T\*/X ≈ 10.4 en X = 19 y 23; 102 ceros con X = 23). Ajustada solo con X = 9–17, la ley predijo −log₁₀ err₁ = 86.22 y 107.24 en X = 19 y 23 y se midió 86.31 y 107.13. Control con los pesos ln p en n+1: el menor autovalor es −0.78 (forma no positiva) y no se reproduce ningún cero. Predicción pendiente: X = 100 necesita > 520 dígitos. Actualización (2 dic): con X = 29 (N = 190) la predicción falló por 1.2 dex; subir N de 130 a 190 en X = 23 mejora 0.75 dex, así que la serie con N ≤ 130 estaba truncada por N (pendiente corregida orientativa ≈ 5.3 dex por unidad de X) y el «plateau» T\*/X ≈ 10.4 queda retirado (10.6 y 11.0 con N = 190). Se mantiene err₁/λ_min ≈ 10^3.96–10^3.98, independiente de N. Ley corregida (3 dic): con N/X ≥ 9 (X = 13–25), −log₁₀ err₁ = 5.334 X − 14.76 (rms 0.067 dex) y −log₁₀ λ_min = 5.343 X − 11.02; las predicciones escritas antes de X = 17 y X = 25 acertaron a 0.03 y 0.05 dex; la serie antigua (5.245) estaba truncada por N; T\*/X sigue creciendo (9.8 en X = 13, 10.9 en X = 25). X = 29 (N = 320) queda +0.26 dex por encima del ajuste lineal de seis puntos (no pasa); con nueve puntos (X = 13 – 37) el ajuste lineal tiene rms 0.13 dex y el cuadrático 0.046 (a₂ = +0.0021 ± 0.0003, incertidumbre formal), y la predicción escrita antes para X = 37 pasa con el cuadrático (−0.13 dex) y falla con el lineal (+0.34). Con X = 5 … 41 (14 puntos), −log₁₀ λ_min = (4π/ln 10)·X − 2.14·ln X − 6.92 con rms 0.032 dex (constante 4π elegida viendo los datos; con las predicciones escritas antes, λ_min acierta en X = 7, 9 y 11 y err₁ en X = 9 y 11, y err₁ falla en X = 5 y 7); la forma cuadrática ya no se sostiene al incluir X pequeños. Es una ley empírica en X = 5 – 41, sin derivación teórica; no sé si está publicada.
+Carpeta `ley_resolucion/`. Con el código de E23 en precisión múltiple y X = 5…23 (N = 70–130, hasta 230 dígitos): el menor autovalor de la forma de Weil y el error del primer cero caen como 10^(−5.25 X): −log₁₀ err₁ = 5.245 X − 13.46 y −log₁₀ λ_min = 5.264 X − 9.89 (X ≥ 8, rms 0.09 dex; ~12.1 nats por unidad de X); el error de cada cero crece como e^(~γ) con la altura (0.40–0.43 dex por unidad de γ), de modo que la altura reconstruida (ceros consecutivos a < 10⁻⁶) es lineal en X: T\* ≈ 11.5 X − 23 (T\*/X ≈ 10.4 en X = 19 y 23; 102 ceros con X = 23). Ajustada solo con X = 9–17, la ley predijo −log₁₀ err₁ = 86.22 y 107.24 en X = 19 y 23 y se midió 86.31 y 107.13. Control con los pesos ln p en n+1: el menor autovalor es −0.78 (forma no positiva) y no se reproduce ningún cero. Predicción pendiente: X = 100 necesita > 520 dígitos. Actualización (2 dic): con X = 29 (N = 190) la predicción falló por 1.2 dex; subir N de 130 a 190 en X = 23 mejora 0.75 dex, así que la serie con N ≤ 130 estaba truncada por N (pendiente corregida orientativa ≈ 5.3 dex por unidad de X) y el «plateau» T\*/X ≈ 10.4 queda retirado (10.6 y 11.0 con N = 190). Se mantiene err₁/λ_min ≈ 10^3.96–10^3.98, independiente de N. Ley corregida (3 dic): con N/X ≥ 9 (X = 13–25), −log₁₀ err₁ = 5.334 X − 14.76 (rms 0.067 dex) y −log₁₀ λ_min = 5.343 X − 11.02; las predicciones escritas antes de X = 17 y X = 25 acertaron a 0.03 y 0.05 dex; la serie antigua (5.245) estaba truncada por N; T\*/X sigue creciendo (9.8 en X = 13, 10.9 en X = 25). X = 29 (N = 320) queda +0.26 dex por encima del ajuste lineal de seis puntos (no pasa); con nueve puntos (X = 13 – 37) el ajuste lineal tiene rms 0.13 dex y el cuadrático 0.046 (a₂ = +0.0021 ± 0.0003, incertidumbre formal), y la predicción escrita antes para X = 37 pasa con el cuadrático (−0.13 dex) y falla con el lineal (+0.34). Con X = 5 … 41 (14 puntos), −log₁₀ λ_min = (4π/ln 10)·X − 2.14·ln X − 6.92 con rms 0.032 dex (constante 4π elegida viendo los datos; con las predicciones escritas antes, λ_min acierta en X = 7, 9 y 11 y err₁ en X = 9 y 11, y err₁ falla en X = 5 y 7); la forma cuadrática ya no se sostiene al incluir X pequeños. Es una ley empírica en X = 5 – 41, sin derivación teórica. La forma principal e^(−4πX)·X^(9/2) ya está en la literatura (Fuchs/Slepian; Connes–Kastoris; Andrews–Connes–La Gatta, arXiv:2611.13129): no es un resultado nuevo. Ver `ley_resolucion/README.md`, «Actualización (8 dic 2026)».
 
 ---
 
@@ -147,7 +147,7 @@ El 20 de noviembre de 2026 Levent Alpöge publicó una biblioteca de Lean de uno
 
 | Resultado | Estado |
 |---|---|
-| Estadística local (P(s), ⟨r⟩, correlación de pares) sigue GUE con la corrección de altura finita esperada | Medido, reproducible |
+| Estadística local (P(s), ⟨r⟩, correlación de pares) es compatible con la predicción GUE (asintótica y conjetural; Montgomery prueba, bajo RH, solo un rango de Fourier acotado) con la corrección de altura finita esperada | Medido, reproducible |
 | Σ²(L) satura a gran escala (saturación de Berry), no crece como GUE | Medido, reproducible |
 | Conteo de ceros consistente con N(T) hasta t ≈ 1.13×10⁶, con detector validado por borrado | Medido (numérico, no riguroso) |
 | Var S(T) crece como ln ln T y la curtosis tiende a 3, hasta el cero nº 10²² | Medido; reproduce a Selberg |
@@ -206,7 +206,7 @@ d_n = (n − ½) − N_suave(tₙ) ≈ S(tₙ).
 | media de d por bloque de 10⁵ ceros | ≈ 0 en todos |
 | control: borrar un cero a propósito | salto de −1.00 en la media local |
 
-Un cero perdido (o un par fuera de la línea) se vería como un escalón de −1 (o −2 o más). No hay escalones. Es una comprobación **numérica**; la rigurosa (aritmética de bolas y cotas de S(T)) es la de Platt–Trudgian (arXiv:2004.09765), que cubre hasta t ≈ 3×10¹².
+Un cero perdido (o un par fuera de la línea) se vería como un escalón de −1 (o −2 o más). No hay escalones. Es una comprobación **numérica**; la rigurosa (aritmética de bolas y cotas de S(T)) es la de Platt–Trudgian (arXiv:2004.09765), que cubre hasta t ≈ 3×10¹² con su propio cálculo; no certifica estos datos ni este script, que usa doble precisión y cuyo d = n − 1/2 − θ(tₙ)/π − 1 depende de la indexación del archivo (no es un conteo independiente).
 
 ### 4. Convergencia con la altura (bloques de 10⁵ ceros)
 
@@ -297,18 +297,25 @@ Requisitos: `numpy`, `plotly`, `mpmath`. En Termux: `pkg install python-numpy` y
 Citadas de memoria salvo las que llevan enlace; conviene verificar los datos bibliográficos.
 
 - Montgomery (1973), correlación de pares de los ceros.
-- Selberg (1946), distribución de S(T).
+- Selberg (años cuarenta), distribución de S(T) (atribución habitual; fecha exacta sin verificar). Varianza principal 1/(2π²)·log log T para S(T); el término constante depende de la correlación de pares (Goldston, bajo RH).
 - Berry (1985), *Semiclassical theory of spectral rigidity*, Proc. R. Soc. A 400, 229.
 - Bogomolny & Keating (1996), Nonlinearity 9, 911.
 - Bogomolny, Bohigas, Leboeuf & Monastra (2006), [On the spacing distribution of the Riemann zeros: corrections to the asymptotic result](https://arxiv.org/abs/math/0602270), J. Phys. A 39, 10743.
 - Atas, Bogomolny, Giraud & Roux (2013), PRL 110, 084101.
 - Keating & Snaith (2000), Comm. Math. Phys. 214, 57; Fyodorov, Hiary & Keating (2012), PRL 108, 170601.
 - Platt & Trudgian (2021), [The Riemann hypothesis is true up to 3·10¹²](https://arxiv.org/pdf/2004.09765).
+- Connes, Consani & Moscovici, arXiv:2511.22755; Andrews, Connes & La Gatta, arXiv:2611.13129; Groskin, arXiv:2605.20224; Chuk, arXiv:2608.24827; Suzuki, arXiv:2610.32704 (citados desde resúmenes y páginas de arXiv; no leídos completos).
 - Odlyzko, [Tables of zeros of the Riemann zeta function](https://www-users.cse.umn.edu/~odlyzko/zeta_tables).
 
 ---
 
+## Cómo leer los estados
+
+Cada afirmación de este README es de una de cuatro clases: (a) teorema o equivalencia con hipótesis explícitas (por ejemplo, Montgomery bajo RH en un rango acotado); (b) heurística o asintótica de la literatura (GUE como predicción, Bogomolny–Keating, Berry); (c) resultado numérico propio, finito, a precisión finita y sin cotas rigurosas; (d) interpretación. «Coincide», «reproduce» o «es compatible con» describen el caso (c): no prueban RH, ni la universalidad GUE, ni la independencia lineal de las ordenadas, ni una ley asintótica. Los ajustes hechos después de ver los datos están marcados como tales; solo las predicciones escritas antes cuentan como contraste.
+
 ## Historial de versiones
+
+**v0.20** — Auditoría de textos y literatura de E28: e^(−4πX)·X^(9/2) ya es conocida (Fuchs/Slepian, Connes–Kastoris, AC-LG); comparación con su tabla hasta X = 300 (±0.35 dex con un modelo ajustado en X ≤ 41); truncamiento por N revisado (≈ 0.2 dex a N/X ≈ 9.5); correcciones de redacción de E21, E23, E24, GUE y Turing; sección «Cómo leer los estados».
 
 **v0.19** — E28: hipótesis e^(−4πX) (constante elegida tras ver los datos): −log₁₀ λ_min = (4π/ln 10)·X − 2.14·ln X − 6.92, rms 0.032 en X = 5…41; predicciones previas en X = 5…11: λ_min acierta en 7, 9, 11; err₁ acierta en 9, 11 y falla en 5, 7; la cuadrática se abandona (`ley_resolucion/`).
 

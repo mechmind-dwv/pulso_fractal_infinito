@@ -103,7 +103,7 @@ Con N ≳ 9·X el truncamiento por N deja de dominar (ver la actualización ante
 7. **Predicciones (solo orientativas)** del ajuste cuadrático de nueve puntos para −log₁₀ err₁: X = 41: 204.9; X = 43: 215.8; X = 50: 254.0. Para λ_min: 209.0, 219.8, 257.9. No las uso como ley.
 8. **Cómo se calcularon.** X = 29 (N = 320) con `resolucion.py` (≈ 5 h en el móvil; la matriz tardó 8564 s). X = 31 y X = 37 con `resolucion2.py`, versión que reparte las integrales entre procesos y guarda una caché reanudable (el móvil había matado varias ejecuciones largas en segundo plano). Verificación frente a `resolucion.py`: X = 19 (N = 60, dps 100): 29 ceros, errores idénticos y autovalores iguales a 15 cifras; X = 16 (N = 50, dps 80): errores idénticos, un autovalor difiere en el último dígito; X = 13 (N = 40, dps 60, en el móvil): errores idénticos y el primer autovalor difiere en la 8.ª cifra (9.46280997·10⁻⁵⁴ frente a 9.46281005·10⁻⁵⁴), que es el ruido de redondeo esperado con 60 dígitos y un autovalor de 10⁻⁵⁴. Con 320 – 390 dígitos y autovalores de 10⁻¹⁵⁵ – 10⁻¹⁸⁸ quedan más de 130 dígitos útiles. X = 31: ≈ 1.5 h de cálculo en el móvil, con una interrupción reanudada desde la caché (tiempo aproximado, no medido con cronómetro); X = 37: matriz en 4862 s.
 
-**Alcance.** Es una relación empírica de una construcción numérica, entre X = 13 y 37, sin derivación teórica y sin relación demostrada con la hipótesis de Riemann. Con nueve puntos, la forma cuadrática es la mejor de las que he probado, no una ley establecida; no sé si el crecimiento de la pendiente continúa, se satura o es en parte un efecto de N. X ≤ 11 sin recalcular con N ≳ 9·X. No sé si algo así está publicado.
+**Alcance.** Es una relación empírica de una construcción numérica, entre X = 13 y 37, sin derivación teórica y sin relación demostrada con la hipótesis de Riemann. Con nueve puntos, la forma cuadrática es la mejor de las que he probado, no una ley establecida; no sé si el crecimiento de la pendiente continúa, se satura o es en parte un efecto de N. X ≤ 11 sin recalcular con N ≳ 9·X. (Escrito antes de la búsqueda bibliográfica; ver «Actualización (8 dic 2026)».)
 
 ## Actualización (6 dic 2026, tarde): X = 31 con N = 340 (contraste de truncamiento)
 
@@ -144,14 +144,45 @@ Puntos nuevos con N ≳ 9X (ficheros `y*_*.json`, calculados con `resolucion2.py
 2. **Contraste hacia abajo con predicción escrita antes** (modelo con s = 4π/ln 10, c y d ajustados con X ≥ 13; umbral 0.15 dex). −log₁₀ err₁ / −log₁₀ λ_min: X = 7: 23.30 / 27.08, medido 23.49 / 27.11 (**+0.19** ❌ / +0.03 ✅); X = 9: 33.65 / 37.46, medido 33.77 / 37.50 (+0.12 ✅ / +0.04 ✅); X = 11: 44.11 / 47.95, medido 44.13 / 47.93 (+0.02 ✅ / −0.02 ✅); X = 5: err₁ 13.15, medido 13.53 (**+0.38** ❌); la predicción de λ_min en X = 5 (16.88; medido 16.95, +0.07) no estaba escrita antes y no cuenta. Resumen: λ_min acierta en X = 7, 9 y 11; err₁ acierta en X = 9 y 11 y falla en X = 5 y 7.
 3. **Ajuste con catorce puntos (X = 5 … 41; hecho después).** −log₁₀ λ_min = (4π/ln 10)·X − 2.144·ln X − 6.921, rms **0.032** dex sobre unos 205 dex de rango; con s libre sale s = 5.4606 ± 0.0027 (sin término en 1/X), compatible con 4π/ln 10 = 5.4575 a 1.1σ (incertidumbre formal). Para err₁, con s = 4π/ln 10 y solo c y d el rms es 0.075 (falla a X pequeño); añadiendo un término e/X: −log₁₀ err₁ = (4π/ln 10)·X − 2.064·ln X − 11.326 + 4.43/X, rms **0.032**; con s libre, s = 5.4513 ± 0.0080. En el mismo rango el ajuste cuadrático da rms 0.22 y el lineal 0.51: **la forma cuadrática de la actualización anterior no se sostiene al incluir X pequeños**.
 4. **La «pendiente creciente» tiene una lectura sencilla.** Con el término c·ln X, la pendiente local es s + c/X: con s ≈ 5.46 y c ≈ −2.1 vale 5.24 en X = 10, 5.32 en X = 15, 5.37 en X = 25 y 5.40 en X = 39, que es lo medido (de ≈ 5.3 a ≈ 5.4); tiende a s por abajo y no hay curvatura ilimitada.
-5. **Alcance y cautelas.** Es un ajuste empírico con la constante 4π fijada tras ver los datos; las pruebas que valen son las de predicción escrita antes (punto 2): λ_min pasa en X = 7, 9 y 11; err₁ pasa en 9 y 11 y falla en 5 y 7, lo que obliga a añadir un término en 1/X. No tengo derivación teórica, y no distingo una corrección e/X de otras formas con catorce puntos. Persiste la cautela del truncamiento por N (≈ 0.05 dex a N/X ≈ 9.5 en X = 31; sin medir en los demás).
+5. **Alcance y cautelas.** Es un ajuste empírico con la constante 4π fijada tras ver los datos; las pruebas que valen son las de predicción escrita antes (punto 2): λ_min pasa en X = 7, 9 y 11; err₁ pasa en 9 y 11 y falla en 5 y 7, lo que obliga a añadir un término en 1/X. No tengo derivación teórica, y no distingo una corrección e/X de otras formas con catorce puntos. Persiste la cautela del truncamiento por N (medido +0.05 dex al pasar de N = 295 a 340 en X = 31; la comparación con AC-LG sugiere ≈ 0.2 dex a N/X ≈ 9.5, ver 8 dic).
 6. **Predicciones nuevas** (14 puntos; −log₁₀ err₁ con e/X, −log₁₀ λ_min sin e/X): X = 43: 215.69 / 219.69; X = 47: 237.32 / 241.33; X = 50: 253.56 / 257.57; X = 60: 307.75 / 311.75; X = 100: 524.96 / 528.96 (el cuadrático daba 530.9 en err₁ para X = 100; en X = 50 la diferencia entre ambos modelos es de solo ~0.3 dex). Para X = 100 hacen falta bastante más de 530 dígitos. Sin medir.
+
+## Actualización (8 dic 2026): lo que ya está en la literatura
+
+Búsqueda hecha el 7 dic 2026 con resúmenes y páginas de arXiv; **no he leído los artículos completos** y los números de la tabla vienen de un resumen, no del PDF (pendiente de contrastar). Fuentes: Andrews–Connes–La Gatta (AC-LG, arXiv:2611.13129), Connes (arXiv:2602.04022, §6.4, solo de segunda mano a través de Groskin), Groskin (arXiv:2605.20224), Chuk (arXiv:2608.24827), Suzuki (arXiv:2610.32704) y Connes–Consani–Moscovici (arXiv:2511.22755).
+
+**Estado de cada cosa (cuatro categorías).**
+- *Teorema o equivalencia (literatura):* QW_λ está relacionada con el operador de incertidumbre de Slepian (AC-LG); los autovalores diminutos obedecen la asintótica de Fuchs, δ_n(λ) ~ c_n·λ^(2n+1)·e^(−4πλ²), con X = λ². Connes–Kastoris acotan el menor autovalor: ε_λ ≤ C·δ₄(λ)·(log λ)³, es decir, del orden de X^(9/2)·e^(−4πX)·(ln X)³. Es una **cota superior**, no una igualdad.
+- *Heurística de la literatura:* la forma e^(−4πX + (9/2)·ln X) de Connes (§6.4), citada vía Groskin.
+- *Resultado numérico propio:* los ajustes de este directorio (X = 5…41).
+- *Interpretación:* que la constante que elegí tras ver los datos sea la de Fuchs. Es una coincidencia numérica con una constante teórica ya conocida; no es una derivación mía.
+
+**Comparación con la tabla de AC-LG** (−log₁₀ del menor autovalor; modelo ajustado solo con mis datos X ≤ 41 y extrapolado, sin retocar):
+
+| X | AC-LG (N grande) | mi modelo | modelo − tabla |
+|---|---|---|---|
+| 5 | 17.04 | 16.92 | -0.12 |
+| 40 | 203.68 | 203.47 | -0.21 |
+| 100 | 529.24 | 528.96 | -0.28 |
+| 200 | 1073.52 | 1073.22 | -0.30 |
+| 300 | 1618.45 | 1618.10 | -0.35 |
+
+La diferencia crece despacio y siempre con el mismo signo, lo que cuadra con que mis puntos estén truncados por N: la comparación sugiere ≈ 0.2 dex a N/X ≈ 9.5, más que el 0.05 dex que medí en X = 31 al pasar de N = 295 a 340 (corrijo así mi estimación anterior). Ajustando solo sus 14 valores (X = 5…300; cálculo propio sobre cifras leídas de un resumen): pendiente libre 12.5664 ± 0.0003 nats = 4π; con 4π fijo el exponente libre de X sale 4.80 ± 0.01; con el exponente teórico 9/2 fijo y un factor (ln X)^p, p = 1.02 ± 0.06 (con p = 0, 2 o 3 el ajuste empeora mucho). Los datos prefieren ε ≈ C·X^(9/2)·(ln X)·e^(−4πX), compatible con la cota con (ln X)³; la forma con exponente libre ajusta algo mejor, así que p = 1 es una buena aproximación, no necesariamente exacta.
+
+**Descartado por esa tabla:** la conjetura tipo Landau–Widom de Chuk, ajustada con mis datos, da 537.8 en X = 100 frente a 529.2 de la tabla; y el ajuste en ley de potencias de Groskin falla en c = 100, como él mismo reconoce.
+
+**Qué cambia.**
+1. Mi hipótesis e^(−4πX) **no es nueva**: la forma principal está en la literatura. Elegir 4π «después de ver los datos» resultó coincidir con una constante teórica; eso no convierte el ajuste en predicción mía.
+2. X = 50 y X = 100 ya no hacen falta: AC-LG llega a X = 300 con N hasta 5000.
+3. Lo que podría quedar como aporte propio, sin afirmar novedad porque no he leído los textos: la reproducción independiente con código propio en un móvil; la ley de err₁ con el término 4.43/X; la altura T\*/X ≈ 11; y las predicciones escritas antes de medir (λ_min en X = 7, 9, 11; los contrastes de X = 31, 37, 41).
+4. T\* es el último cero consecutivo con error < 10⁻⁶ (umbral elegido por mí): no es un límite de convergencia ni una escala universal.
+5. Pendiente: contrastar la tabla y la fórmula de §6.4 con los PDF.
 
 ## Qué significa y qué no
 
 El «cómo» cuantitativo de esta construcción es una escalera geométrica: cada unidad de X añade ~5.3 – 5.4 dex de precisión (ley corregida; la pendiente local es s + c/X con s ≈ 5.46 y c ≈ −2.1, ver la «Actualización (7 dic 2026, tarde)»), el error crece como e^{~γ} con la altura, y por eso la altura reconstruida crece linealmente con X (≈ 10 X). Los autovalores forman también una escalera: el primer salto λ₁/λ₀ crece de 5.7 dex (X=5) a 8.2 dex (X=17), y los saltos siguientes disminuyen (X=17: 8.2, 7.4, 6.8, 6.3, 6.1 dex); no he buscado una explicación.
 
-**No es una prueba ni un resultado sobre RH**: es una ley empírica de una construcción numérica, ajustada con X = 5–41 y N/X ≥ 9.0, sin derivación teórica. No sé si esta cuantificación está publicada o se sigue de resultados conocidos sobre la positividad de Weil o sobre funciones de banda limitada; no la he visto en lo que he leído (la Introducción y el Teorema 1.1 de arXiv:2511.22755 y sus cifras para X = 9 y 13, reproducidas en E23). Extrapolar a X grande es una hipótesis, que la predicción de X = 100 permitiría contrastar. Los ceros de referencia son los de `mp.zetazero`.
+**No es una prueba ni un resultado sobre RH**: es una ley empírica de una construcción numérica, ajustada con X = 5–41 y N/X ≥ 9.0, sin derivación teórica. El decaimiento e^(−4πX) con potencia de X ya está en la literatura (ver «Actualización (8 dic 2026)»); no he visto publicados el ajuste de err₁ con término en 1/X ni la altura T\*, pero solo he leído resúmenes. Extrapolar a X grande es una hipótesis; la tabla de AC-LG la contrasta (ver 8 dic). Los ceros de referencia son los de `mp.zetazero`.
 
 ## Cómo reproducir
 
@@ -168,4 +199,4 @@ Los 10 puntos de la tabla: X = 5 (N=70, dps 80, tmax 80), 7 (80, 100, 80), 8 (80
 
 ## Pendiente
 
-Derivar o refutar la ley (¿tiene una cota analítica tipo prolate?); N → ∞ (en X = 23, N = 130, 190 y 250 dan 107.13, 107.88 y 107.96; el límite parece ≈ 108.0); X = 43 – 50 con N ≈ 9.5·X para contrastar las predicciones del modelo e^(−4πX) (X = 50: err₁ 253.56, λ_min 257.57); X = 100 (> 520 dígitos; coste estimado de ~1 día en PC, sin medir); si la pendiente de 0.42 dex/γ y T\*/X ≈ 10.4 son asintóticos; si el mismo ajuste vale con otros conjuntos de «primos» (por ejemplo, primos de un cuerpo de funciones).
+Derivar o refutar la ley (¿tiene una cota analítica tipo prolate?); N → ∞ (en X = 23, N = 130, 190 y 250 dan 107.13, 107.88 y 107.96; el límite parece ≈ 108.0); X = 43 – 50 con N ≈ 9.5·X para contrastar las predicciones del modelo e^(−4πX) (X = 50: err₁ 253.56, λ_min 257.57); X = 100 (> 520 dígitos; coste estimado de ~1 día en PC, sin medir; ya no necesario: AC-LG llega a X = 300); si la pendiente de 0.42 dex/γ y T\*/X ≈ 10.4 son asintóticos; si el mismo ajuste vale con otros conjuntos de «primos» (por ejemplo, primos de un cuerpo de funciones).
