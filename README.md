@@ -304,7 +304,7 @@ Citadas de memoria salvo las que llevan enlace; conviene verificar los datos bib
 - Atas, Bogomolny, Giraud & Roux (2013), PRL 110, 084101.
 - Keating & Snaith (2000), Comm. Math. Phys. 214, 57; Fyodorov, Hiary & Keating (2012), PRL 108, 170601.
 - Platt & Trudgian (2021), [The Riemann hypothesis is true up to 3·10¹²](https://arxiv.org/pdf/2004.09765).
-- Connes, Consani & Moscovici, arXiv:2511.22755; Andrews, Connes & La Gatta, arXiv:2611.13129; Groskin, arXiv:2605.20224; Chuk, arXiv:2608.24827; Suzuki, arXiv:2610.32704 (citados desde resúmenes y páginas de arXiv; no leídos completos).
+- Connes, Consani & Moscovici, arXiv:2511.22755; Andrews, Connes & La Gatta, arXiv:2611.13129; Groskin, arXiv:2605.20224; Chuk, arXiv:2608.24827; Suzuki, arXiv:2610.32704 (contrastados mediante extractos del PDF con una herramienta de extracción, no leídos íntegros; Suzuki, Chuk y Groskin se resumen en `ley_resolucion/README.md`).
 - Odlyzko, [Tables of zeros of the Riemann zeta function](https://www-users.cse.umn.edu/~odlyzko/zeta_tables).
 
 ---
@@ -314,6 +314,8 @@ Citadas de memoria salvo las que llevan enlace; conviene verificar los datos bib
 Cada afirmación de este README es de una de cuatro clases: (a) teorema o equivalencia con hipótesis explícitas (por ejemplo, Montgomery bajo RH en un rango acotado); (b) heurística o asintótica de la literatura (GUE como predicción, Bogomolny–Keating, Berry); (c) resultado numérico propio, finito, a precisión finita y sin cotas rigurosas; (d) interpretación. «Coincide», «reproduce» o «es compatible con» describen el caso (c): no prueban RH, ni la universalidad GUE, ni la independencia lineal de las ordenadas, ni una ley asintótica. Los ajustes hechos después de ver los datos están marcados como tales; solo las predicciones escritas antes cuentan como contraste.
 
 ## Historial de versiones
+
+**v0.22** — E28: AC-LG (Tabla 1 y §8) contrastada con el PDF (v0.21 corrigió dos filas inexistentes, X = 200 y 300); resumen de Groskin, Chuk y Suzuki; la ley de Chuk ya no figura como «descartada»; mi reproducción no es la primera (Groskin).
 
 **v0.20** — Auditoría de textos y literatura de E28: e^(−4πX)·X^(9/2) ya es conocida (Fuchs/Slepian, Connes–Kastoris, AC-LG); comparación con sus tablas hasta X = 250 (modelo ajustado en X ≤ 41 queda 0.12–0.39 dex por debajo); truncamiento por N revisado (≈ 0.2 dex a N/X ≈ 9.5); correcciones de redacción de E21, E23, E24, GUE y Turing; sección «Cómo leer los estados».
 
