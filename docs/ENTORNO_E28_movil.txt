@@ -1,0 +1,6 @@
+maquina: movil (Termux)
+Tue Dec  8 21:28:24 UTC 2026
+Python 3.14.10
+mpmath 1.4.1 backend python
+Linux localhost 5.4.242-30958140-abG996BXXSJHZC2 #1 SMP PREEMPT Mon Mar 9 19:15:15 KST 2026 aarch64 Android
+PFI_WORKERS=4
