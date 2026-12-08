@@ -304,7 +304,7 @@ Citadas de memoria salvo las que llevan enlace; conviene verificar los datos bib
 - Atas, Bogomolny, Giraud & Roux (2013), PRL 110, 084101.
 - Keating & Snaith (2000), Comm. Math. Phys. 214, 57; Fyodorov, Hiary & Keating (2012), PRL 108, 170601.
 - Platt & Trudgian (2021), [The Riemann hypothesis is true up to 3·10¹²](https://arxiv.org/pdf/2004.09765).
-- Connes, Consani & Moscovici, arXiv:2511.22755; Andrews, Connes & La Gatta, arXiv:2611.13129; Groskin, arXiv:2605.20224; Chuk, arXiv:2608.24827; Suzuki, arXiv:2610.32704 (contrastados mediante extractos del PDF con una herramienta de extracción, no leídos íntegros; Suzuki, Chuk y Groskin se resumen en `ley_resolucion/README.md`).
+- Connes, Consani & Moscovici, arXiv:2511.22755; Andrews, Connes & La Gatta, arXiv:2611.13129; Groskin, arXiv:2605.20224; Zhu, arXiv:2608.24827; Suzuki, arXiv:2610.32704 (contrastados el 8 dic con el texto completo de cada artículo; el resumen de Groskin, Zhu y Suzuki está en `ley_resolucion/README.md`). Nota: el autor de arXiv:2608.24827 es Xuefeng Zhu; una versión anterior de este README lo llamaba «Chuk» por error.
 - Odlyzko, [Tables of zeros of the Riemann zeta function](https://www-users.cse.umn.edu/~odlyzko/zeta_tables).
 
 ---
@@ -315,7 +315,9 @@ Cada afirmación de este README es de una de cuatro clases: (a) teorema o equiva
 
 ## Historial de versiones
 
-**v0.22** — E28: AC-LG (Tabla 1 y §8) contrastada con el PDF (v0.21 corrigió dos filas inexistentes, X = 200 y 300); resumen de Groskin, Chuk y Suzuki; la ley de Chuk ya no figura como «descartada»; mi reproducción no es la primera (Groskin).
+**v0.23** — Corrección tras leer los textos completos: el autor de arXiv:2608.24827 es Xuefeng Zhu (no «Chuk»); las filas X = 200 y 300 de AC-LG sí existen (Tabla 2; v0.21 las retiró por error); el exponente p del logaritmo queda sin determinar (AC-LG: p < 1); se añade la comprobación de mi modelo con las tablas de Zhu (X = e^(2L), 2.7 – 54.6; −0.26 … +0.10 dex).
+
+**v0.22** — E28: AC-LG (Tabla 1 y §8) contrastada con el PDF (v0.21 corrigió dos filas inexistentes, X = 200 y 300); resumen de Groskin, Chuk y Suzuki; la ley de Zhu (antes «Chuk») ya no figura como «descartada»; mi reproducción no es la primera (Groskin).
 
 **v0.20** — Auditoría de textos y literatura de E28: e^(−4πX)·X^(9/2) ya es conocida (Fuchs/Slepian, Connes–Kastoris, AC-LG); comparación con sus tablas hasta X = 250 (modelo ajustado en X ≤ 41 queda 0.12–0.39 dex por debajo); truncamiento por N revisado (≈ 0.2 dex a N/X ≈ 9.5); correcciones de redacción de E21, E23, E24, GUE y Turing; sección «Cómo leer los estados».
 
