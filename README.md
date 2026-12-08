@@ -315,6 +315,8 @@ Cada afirmación de este README es de una de cuatro clases: (a) teorema o equiva
 
 ## Historial de versiones
 
+**v0.24** — E28: base del logaritmo de la Tabla 1 de AC-LG (natural, deducida por consistencia con su Tabla 2) y estatus exacto de la Hipótesis 3.4.
+
 **v0.23** — Corrección tras leer los textos completos: el autor de arXiv:2608.24827 es Xuefeng Zhu (no «Chuk»); las filas X = 200 y 300 de AC-LG sí existen (Tabla 2; v0.21 las retiró por error); el exponente p del logaritmo queda sin determinar (AC-LG: p < 1); se añade la comprobación de mi modelo con las tablas de Zhu (X = e^(2L), 2.7 – 54.6; −0.26 … +0.10 dex).
 
 **v0.22** — E28: AC-LG (Tabla 1 y §8) contrastada con el PDF (v0.21 corrigió dos filas inexistentes, X = 200 y 300); resumen de Groskin, Chuk y Suzuki; la ley de Zhu (antes «Chuk») ya no figura como «descartada»; mi reproducción no es la primera (Groskin).
