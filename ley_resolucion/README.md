@@ -149,34 +149,39 @@ Puntos nuevos con N ≳ 9X (ficheros `y*_*.json`, calculados con `resolucion2.py
 
 ## Actualización (8 dic 2026): lo que ya está en la literatura
 
-Búsqueda hecha el 7 dic 2026 con resúmenes y páginas de arXiv; **no he leído los artículos completos** y los números de la tabla vienen de un resumen, no del PDF (pendiente de contrastar). Fuentes: Andrews–Connes–La Gatta (AC-LG, arXiv:2611.13129), Connes (arXiv:2602.04022, §6.4, solo de segunda mano a través de Groskin), Groskin (arXiv:2605.20224), Chuk (arXiv:2608.24827), Suzuki (arXiv:2610.32704) y Connes–Consani–Moscovici (arXiv:2511.22755).
+Búsqueda hecha el 7 dic 2026 con resúmenes y páginas de arXiv; he leído en el PDF (8 dic) la Tabla 1 y el §8 de AC-LG y el pasaje de §6.4 de Connes (arXiv:2602.04022); el resto (Groskin, Chuk, Suzuki, CCM) solo por resúmenes y extractos, no completos. Fuentes: Andrews–Connes–La Gatta (AC-LG, arXiv:2611.13129), Connes (arXiv:2602.04022, §6.4, solo de segunda mano a través de Groskin), Groskin (arXiv:2605.20224), Chuk (arXiv:2608.24827), Suzuki (arXiv:2610.32704) y Connes–Consani–Moscovici (arXiv:2511.22755).
 
 **Estado de cada cosa (cuatro categorías).**
 - *Teorema o equivalencia (literatura):* QW_λ está relacionada con el operador de incertidumbre de Slepian (AC-LG); los autovalores diminutos obedecen la asintótica de Fuchs, δ_n(λ) ~ c_n·λ^(2n+1)·e^(−4πλ²), con X = λ². Connes–Kastoris acotan el menor autovalor: ε_λ ≤ C·δ₄(λ)·(log λ)³, es decir, del orden de X^(9/2)·e^(−4πX)·(ln X)³. Es una **cota superior**, no una igualdad.
-- *Heurística de la literatura:* la forma e^(−4πX + (9/2)·ln X) de Connes (§6.4), citada vía Groskin.
+- *Heurística de la literatura:* Connes (§6.4) da 1 − χ₂ ~ (2¹⁴/3)·√2·π⁵·e^(−4πλ² + (9/2)·L), con L = 2 log λ (la extracción del PDF es confusa; Groskin la reproduce así), para otro objeto (1 − χ₂, atribuido a Fuchs, ref. [47]); su relación con el menor autovalor ε(λ) se apoya en una coincidencia visual (Fig. 1, λ ≤ 14), no en una prueba. Groskin deduce de ahí log₁₀ ε(c = 100) ≈ −530.38, que coincide con mi cálculo de −log₁₀ δ₄ en X = 100 (530.38).
 - *Resultado numérico propio:* los ajustes de este directorio (X = 5…41).
 - *Interpretación:* que la constante que elegí tras ver los datos sea la de Fuchs. Es una coincidencia numérica con una constante teórica ya conocida; no es una derivación mía.
 
-**Comparación con la tabla de AC-LG** (−log₁₀ del menor autovalor; modelo ajustado solo con mis datos X ≤ 41 y extrapolado, sin retocar):
+**Comparación con AC-LG** (Tabla 1 y §8 del PDF, contrastadas el 8 dic 2026; columna par, mayor N de cada fila; −log₁₀ del menor autovalor; mi modelo ajustado solo con X ≤ 41, sin retocar). La última columna es lo que aumenta el valor al duplicar N (a 250: de N = 4000 a 5000): indica que los valores con X ≥ 50 tampoco están convergidos.
 
-| X | AC-LG (N grande) | mi modelo | modelo − tabla |
-|---|---|---|---|
-| 5 | 17.04 | 16.92 | -0.12 |
-| 40 | 203.68 | 203.47 | -0.21 |
-| 100 | 529.24 | 528.96 | -0.28 |
-| 200 | 1073.52 | 1073.22 | -0.30 |
-| 300 | 1618.45 | 1618.10 | -0.35 |
+| X | N | AC-LG −log₁₀ ε | mi modelo | modelo − AC-LG | −log₁₀ δ₄ | log₁₀(ε/δ₄) | Δ(N) |
+|---|---|---|---|---|---|---|---|
+| 5 | 960 | 17.04 | 16.92 | -0.12 | 17.77 | 0.73 | 0.001 |
+| 9 | 960 | 37.60 | 37.49 | -0.12 | 38.45 | 0.85 | 0.015 |
+| 22 | 960 | 106.71 | 106.52 | -0.20 | 107.65 | 0.94 | 0.028 |
+| 40 | 960 | 203.68 | 203.47 | -0.21 | 204.72 | 1.03 | 0.093 |
+| 50 | 960 | 257.83 | 257.57 | -0.26 | 258.86 | 1.03 | 0.184 |
+| 100 | 2000 | 529.24 | 528.96 | -0.29 | 530.38 | 1.13 | 0.244 |
+| 150 | 2500 | 801.28 | 800.96 | -0.32 | 802.46 | 1.18 | 0.392 |
+| 250 | 5000 | 1346.01 | 1345.62 | -0.39 | 1347.21 | 1.21 | 0.065 |
 
-La diferencia crece despacio y siempre con el mismo signo, lo que cuadra con que mis puntos estén truncados por N: la comparación sugiere ≈ 0.2 dex a N/X ≈ 9.5, más que el 0.05 dex que medí en X = 31 al pasar de N = 295 a 340 (corrijo así mi estimación anterior). Ajustando solo sus 14 valores (X = 5…300; cálculo propio sobre cifras leídas de un resumen): pendiente libre 12.5664 ± 0.0003 nats = 4π; con 4π fijo el exponente libre de X sale 4.80 ± 0.01; con el exponente teórico 9/2 fijo y un factor (ln X)^p, p = 1.02 ± 0.06 (con p = 0, 2 o 3 el ajuste empeora mucho). Los datos prefieren ε ≈ C·X^(9/2)·(ln X)·e^(−4πX), compatible con la cota con (ln X)³; la forma con exponente libre ajusta algo mejor, así que p = 1 es una buena aproximación, no necesariamente exacta.
+Dentro de mi rango de ajuste (X = 5…40) el modelo queda 0.12–0.22 dex por debajo; fuera de él (X = 50…250), 0.26–0.39 dex, que es una extrapolación hasta 6 veces el rango, con diferencia pequeña. Que el signo sea siempre el mismo cuadra con el truncamiento por N de mis datos: en AC-LG, X = 40 con N = 480 (N/X = 12) está 0.09 dex por debajo de N = 960, así que a N/X ≈ 9.5 una pérdida de ≈ 0.2 dex es plausible (más que el 0.05 dex que medí en X = 31 al pasar de N = 295 a 340; corrijo así mi estimación anterior). Como los valores de AC-LG para X ≥ 50 también están truncados, la distancia real es algo mayor.
+
+**Ajuste a sus valores** (cálculo propio, solo ocho filas X = 5…40 con N = 960): pendiente libre 12.5663 nats por unidad de X (4π = 12.5664; no estimé la incertidumbre); coeficiente libre de ln X: −4.82. La cota teórica es δ₄ ∝ λ⁹ = X^(9/2) por e^(−4πX) (constante exacta en AC-LG, ec. 18); el cociente ε/δ₄ crece despacio con X (de 10^0.73 en X = 5 a 10^1.21 en X = 250), compatible con un factor logarítmico, y AC-LG escribe que δ₄ da el orden de magnitud observado (§7.3: a X = 250, N = 4000, −log₁₀ ε = 1345.94 frente a −log₁₀ δ₄ = 1347.21). Teorema 3.1 (con Kastoris): ε ≤ C·δ₄·(log λ)³; la Hipótesis 3.4 propone ε ≤ C·δ_{4j}·log λ. **No estimo el exponente p del logaritmo**: lo que dije en la versión anterior (p = 1.02 ± 0.06, con filas en X = 200 y 300) **no se sostiene**: esas dos filas no están en el artículo y retiro ese ajuste.
 
 **Descartado por esa tabla:** la conjetura tipo Landau–Widom de Chuk, ajustada con mis datos, da 537.8 en X = 100 frente a 529.2 de la tabla; y el ajuste en ley de potencias de Groskin falla en c = 100, como él mismo reconoce.
 
 **Qué cambia.**
 1. Mi hipótesis e^(−4πX) **no es nueva**: la forma principal está en la literatura. Elegir 4π «después de ver los datos» resultó coincidir con una constante teórica; eso no convierte el ajuste en predicción mía.
-2. X = 50 y X = 100 ya no hacen falta: AC-LG llega a X = 300 con N hasta 5000.
+2. X = 50 y X = 100 ya no hacen falta: AC-LG tiene X = 50, 100 y 150 (N hasta 2500) y X = 250 (N hasta 5000), aunque a X ≥ 50 sin converger del todo en N.
 3. Lo que podría quedar como aporte propio, sin afirmar novedad porque no he leído los textos: la reproducción independiente con código propio en un móvil; la ley de err₁ con el término 4.43/X; la altura T\*/X ≈ 11; y las predicciones escritas antes de medir (λ_min en X = 7, 9, 11; los contrastes de X = 31, 37, 41).
 4. T\* es el último cero consecutivo con error < 10⁻⁶ (umbral elegido por mí): no es un límite de convergencia ni una escala universal.
-5. Pendiente: contrastar la tabla y la fórmula de §6.4 con los PDF.
+5. Hecho el 8 dic: Tabla 1, §8 de AC-LG y §6.4 de Connes contrastados con el PDF (una versión anterior de este texto traía dos filas, X = 200 y 300, que no existen en el artículo; corregidas aquí). Pendiente: leer completos Groskin, Chuk y Suzuki.
 
 ## Qué significa y qué no
 
@@ -199,4 +204,4 @@ Los 10 puntos de la tabla: X = 5 (N=70, dps 80, tmax 80), 7 (80, 100, 80), 8 (80
 
 ## Pendiente
 
-Derivar o refutar la ley (¿tiene una cota analítica tipo prolate?); N → ∞ (en X = 23, N = 130, 190 y 250 dan 107.13, 107.88 y 107.96; el límite parece ≈ 108.0); X = 43 – 50 con N ≈ 9.5·X para contrastar las predicciones del modelo e^(−4πX) (X = 50: err₁ 253.56, λ_min 257.57); X = 100 (> 520 dígitos; coste estimado de ~1 día en PC, sin medir; ya no necesario: AC-LG llega a X = 300); si la pendiente de 0.42 dex/γ y T\*/X ≈ 10.4 son asintóticos; si el mismo ajuste vale con otros conjuntos de «primos» (por ejemplo, primos de un cuerpo de funciones).
+Derivar o refutar la ley (¿tiene una cota analítica tipo prolate?); N → ∞ (en X = 23, N = 130, 190 y 250 dan 107.13, 107.88 y 107.96; el límite parece ≈ 108.0); X = 43 – 50 con N ≈ 9.5·X para contrastar las predicciones del modelo e^(−4πX) (X = 50: err₁ 253.56, λ_min 257.57); X = 100 (> 520 dígitos; coste estimado de ~1 día en PC, sin medir; ya no necesario: AC-LG llega a X = 150 con N ≤ 2500 y a X = 250 con N = 5000); si la pendiente de 0.42 dex/γ y T\*/X ≈ 10.4 son asintóticos; si el mismo ajuste vale con otros conjuntos de «primos» (por ejemplo, primos de un cuerpo de funciones).

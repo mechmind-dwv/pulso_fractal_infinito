@@ -315,7 +315,7 @@ Cada afirmación de este README es de una de cuatro clases: (a) teorema o equiva
 
 ## Historial de versiones
 
-**v0.20** — Auditoría de textos y literatura de E28: e^(−4πX)·X^(9/2) ya es conocida (Fuchs/Slepian, Connes–Kastoris, AC-LG); comparación con su tabla hasta X = 300 (±0.35 dex con un modelo ajustado en X ≤ 41); truncamiento por N revisado (≈ 0.2 dex a N/X ≈ 9.5); correcciones de redacción de E21, E23, E24, GUE y Turing; sección «Cómo leer los estados».
+**v0.20** — Auditoría de textos y literatura de E28: e^(−4πX)·X^(9/2) ya es conocida (Fuchs/Slepian, Connes–Kastoris, AC-LG); comparación con sus tablas hasta X = 250 (modelo ajustado en X ≤ 41 queda 0.12–0.39 dex por debajo); truncamiento por N revisado (≈ 0.2 dex a N/X ≈ 9.5); correcciones de redacción de E21, E23, E24, GUE y Turing; sección «Cómo leer los estados».
 
 **v0.19** — E28: hipótesis e^(−4πX) (constante elegida tras ver los datos): −log₁₀ λ_min = (4π/ln 10)·X − 2.14·ln X − 6.92, rms 0.032 en X = 5…41; predicciones previas en X = 5…11: λ_min acierta en 7, 9, 11; err₁ acierta en 9, 11 y falla en 5, 7; la cuadrática se abandona (`ley_resolucion/`).
 
