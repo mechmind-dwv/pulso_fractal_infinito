@@ -4,7 +4,7 @@
 
 ### Una lectura geométrica y espectral de la Hipótesis de Riemann
 
-**PFI-01** · Programa de investigación computacional · **v0.26**
+**PFI-01** · Programa de investigación computacional · **v0.27**
 
 *Benjamín Cabeza Durán*
 
@@ -314,6 +314,8 @@ Citadas de memoria salvo las que llevan enlace; conviene verificar los datos bib
 Cada afirmación de este README es de una de cuatro clases: (a) teorema o equivalencia con hipótesis explícitas (por ejemplo, Montgomery bajo RH en un rango acotado); (b) heurística o asintótica de la literatura (GUE como predicción, Bogomolny–Keating, Berry); (c) resultado numérico propio, finito, a precisión finita y sin cotas rigurosas; (d) interpretación. «Coincide», «reproduce» o «es compatible con» describen el caso (c): no prueban RH, ni la universalidad GUE, ni la independencia lineal de las ordenadas, ni una ley asintótica. Los ajustes hechos después de ver los datos están marcados como tales; solo las predicciones escritas antes cuentan como contraste.
 
 ## Historial de versiones
+
+**v0.27** — Enmienda 1 al preregistro de E28 (`docs/PREREGISTRO_E28_enmienda1.md`): emparejamiento de raíces y definición de err₁ y T\* tal como las calcula el código, reglas de fallo y de corrida no completada, y sellado de código y entorno; no cambia leyes, predicciones ni tolerancias.
 
 **v0.26** — Preregistro de E28 (`docs/PREREGISTRO_E28.md`): definiciones, leyes congeladas (marcadas post-hoc), contrastes posteriores separados de los ciegos, predicciones para diez X no usados, criterios de éxito y fracaso y controles de N, dps e implementación; cabecera del README armonizada con el historial.
 
