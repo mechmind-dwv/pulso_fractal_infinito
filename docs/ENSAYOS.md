@@ -38,7 +38,8 @@ Cada ensayo: pregunta, resultado frente a teoría, control, veredicto. Lo no ver
 - **E01**: ⟨r⟩ de los ceros a t≈1e6 = 0.6056 (GUE 0.5996). Σ²(L) satura (Berry). Control: GUE simulado.
 - **E02**: N(t) coherente con 2 001 052 ceros hasta t = 1 132 490.7. Comprobación numérica tipo Turing, no prueba;
   la verificación rigurosa llega a ≈3·10¹² (Platt–Trudgian, arXiv:2004.09765).
-- **E03**: Var S(T) ~ (1/2π²) ln ln T. Var ln\|ζ\|: pendiente ajustada 0.555 frente a 0.500 (abierto).
+- **E03**: Var S(T) ~ (1/2π²) ln ln T. Var ln\|ζ\|: pendiente ajustada 0.555 frente a 0.500.
+- **E03, reproducción y acotación (1 ene 2027):** con el método de `momentos_zeta.py` (ventanas [T, T+mín(20000,T)], paso 0.05, Z de Riemann–Siegel con C₀), Var ln|ζ| = 1.548, 1.651, 1.740, 1.787, 1.849, 1.892, 1.943, 1.984, 2.031 en T = 10³, 3·10³, 10⁴, 3·10⁴, 10⁵, 3·10⁵, 10⁶, 3·10⁶, 10⁷. Ajuste libre hasta 10⁶: pendiente 0.557 (reproduce el 0.555); hasta 10⁷: 0.552; solo desde 3·10⁴: 0.540. El desplazamiento Var − ½lnlnT crece de 0.581 a 0.641. Control de malla en T = 10⁶: paso 0.05 → 1.9434, paso mitad → 1.9438, malla desplazada → 1.9442; el muestreo cerca de los ceros no explica el exceso. Ajuste con pendiente fijada a 0.500 y corrección c + a/lnlnT: c = 0.745, a = −0.291, rms 0.008 (con a·lnlnlnT/lnlnT, rms 0.006); nueve puntos no discriminan entre formas de corrección. Veredicto: acotado, no cerrado; el exceso es un término de orden inferior que aún crece a estas alturas, compatible con Selberg. Cierre completo: forma teórica exacta del término o alturas mucho mayores.
 - **E04** (T = 1e8, medido/KS): k=0.5 → 1.003; k=1 → 1.010 (M₁ local = L + 2γ); k=1.5 → 1.063; k=2 → 1.310.
   El cuarto momento coincide con el polinomio de Ivić–Conrey a 0.993–1.004 hasta T = 1e6.
 - **E05**: picos de la suma Σ w(tₙ)cos(x tₙ) en x = ln n solo para potencias de primo, cociente 0.9999.
