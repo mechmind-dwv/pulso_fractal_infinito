@@ -204,6 +204,12 @@ Dentro de mi rango de ajuste (X = 5…40) el modelo queda 0.12–0.21 dex por de
 
 No cambia nada en lo ya dicho sobre novedad: no he visto estas leyes en los cinco textos, pero tampoco los he leído de forma exhaustiva. El resultado más fuerte hasta ahora es que la ley de err₁ extrapolada 6 veces coincide con un dato publicado a 0.2 dex.
 
+## Actualización (31 dic 2026 – 1 ene 2027): ciclos preregistrados
+
+El ciclo de `docs/PREREGISTRO_E28.md` (diez X no usados: 6, 10, 12, 14, 15, 18, 20, 21, 22, 26; N = 10X, dps = 8X+40) cerró el 31 dic 2026 con **10/10** dentro de tolerancia (λ_min y err₁ ≤ 0.091 dex, T* ≤ 5), con controles de N, dps+40 y segunda implementación: el truncamiento por N frenaba el acierto, no lo fabricaba. Veredicto en `VEREDICTO_CICLO_E28.md`. El pase de err₁ en X = 26 (124.07 con dps/2 = 124.0) fue sin margen y se anota como débil.
+
+El ciclo 2 (X = 43–50 y salto a X = 100; `docs/PREREGISTRO_E28_CICLO2.md`, escrito antes de medir y subido tras 5/9 resultados) va 6/9 a 1 ene 2027: λ_min pasa en los seis; err₁ pasa en X = 43, 47 y 48 y falla muy fuera en 44–46 porque `tol = 10^(−dps//2)` (4X+20 dígitos) no resuelve el err₁ predicho (≈5.46X−13) para X ≳ 23: FAIL preregistrado con lectura «no informativo por diseño», y la re-extracción exploratoria desde los autovectores guardados (`diagnostico_err1.py`) da +0.047, +0.036 y +0.037 dex, el mismo sesgo ≈+0.04 del ciclo 1. T* pasa en cinco y queda +6.4 fuera en X = 48 (553.8 frente a 547.4), coherente con el T*/X creciente advertido el 8 dic: la recta preregistrada se queda corta. Detalle y cambio de motor a gmpy2 a mitad del ciclo en `docs/ENMIENDA_CICLO2_ERR1.md`. Antes de medir X = 100 hace falta enmienda previa de la tolerancia (con dps = 840, err₁ predicho ≈ 525 frente a tolerancia nominal de 420 dígitos).
+
 ## Qué significa y qué no
 
 El «cómo» cuantitativo de esta construcción es una escalera geométrica: cada unidad de X añade ~5.3 – 5.4 dex de precisión (ley corregida; la pendiente local es s + c/X con s ≈ 5.46 y c ≈ −2.1, ver la «Actualización (7 dic 2026, tarde)»), el error crece como e^{~γ} con la altura, y por eso la altura reconstruida crece linealmente con X (≈ 10 X). Los autovalores forman también una escalera: el primer salto λ₁/λ₀ crece de 5.7 dex (X=5) a 8.2 dex (X=17), y los saltos siguientes disminuyen (X=17: 8.2, 7.4, 6.8, 6.3, 6.1 dex); no he buscado una explicación.
